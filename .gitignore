@@ -1,0 +1,12 @@
+# 构建产物
+bin/
+obj/
+*.pdb
+*.user
+*.suo
+.vs/
+
+# 本地归档、截图工作区与日志
+archive/
+previews/
+*.log
