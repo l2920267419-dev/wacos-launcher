@@ -25,7 +25,7 @@ namespace WacOSLauncher
         private static DateTime _versionCacheAt = DateTime.MinValue;
         private const int PathCacheSeconds = 20;
 
-        public const string AppVersion = "1.4.8";
+        public const string AppVersion = "1.4.9";
         public const string ShellExeName = "WacOSShell.exe";
 
         public static string ExeDir

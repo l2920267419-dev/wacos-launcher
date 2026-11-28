@@ -35,7 +35,7 @@
 - **上游内核**：[renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52、`WacOSShell` 及 Apple 内核/组件。
 - **本项目新增**：可视化界面、启动器、进程状态、双语日志、深浅主题、单实例和命令行。
 - **不替代内核**：项目不重写 WacOS 内核，也不修改 `WacOSShell`；只在外层提供图形化操作与调度。
-- **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.8` 单文件启动器供已经安装 WacOS 的环境单独使用。
+- **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.9` 单文件启动器供已经安装 WacOS 的环境单独使用。
 
 ## 下载
 
@@ -47,7 +47,7 @@
 |---|---|---|
 | [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-52/WacOS-build-52.zip) | 179.3 MB | 根目录 `WacOS`，1,219 个文件；含 `WacOSShell`、`WacOSSetup`、启动器、字体、音效、图标、光标、工具脚本和 `README-FIRST.txt` |
 
-完整包遵循 WacOS 上游许可、Apple 组件条款及第三方素材条款，**不适用本仓库的 MIT License**。SHA-256：`689eec1ef7254dd3fea0e1996a32447aeaa61cd0128b5e0fdd391bcabccfc369`。发布页见 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)。
+完整包遵循 WacOS 上游许可、Apple 组件条款及第三方素材条款，**不适用本仓库的 MIT License**。SHA-256：`7FA19E46A2149E2145C1EB3B3D882A321D7CD52489C99A940954CEAA874702C1`。发布页见 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)。
 
 ### 仅启动器（已有 WacOS）
 
@@ -55,10 +55,10 @@
 
 | 形式 | 文件 | 内容 |
 |---|---|---|
-| 单文件 | [`WacOSLauncher-v1.4.8.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8.exe) | 绿色版，下载后直接运行 |
-| 便携包 | [`WacOSLauncher-v1.4.8-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-portable.zip) | EXE + 中文说明 + LICENSE |
-| 源码包 | [`WacOSLauncher-v1.4.8-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-source.zip) | 完整源码、构建脚本、图标、文档与截图 |
-| 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/SHA256SUMS.txt) | 上述三个启动器资产的 SHA-256 |
+| 单文件 | [`WacOSLauncher-v1.4.9.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9.exe) | 绿色版，下载后直接运行 |
+| 便携包 | [`WacOSLauncher-v1.4.9-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-portable.zip) | EXE + 中文说明 + LICENSE |
+| 源码包 | [`WacOSLauncher-v1.4.9-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-source.zip) | 完整源码、构建脚本、图标、文档与截图 |
+| 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/SHA256SUMS.txt) | 上述三个启动器资产的 SHA-256 |
 
 前往 [启动器最新 Release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) 获取启动器资产。
 
@@ -74,6 +74,7 @@
 
 - **可视化套壳**：在外层提供图形界面，把 WacOS 的启动、停止、重启和状态查询集中到一个窗口。
 - **一键控制**：启动、停止、重启 WacOS，并实时显示主进程数量、版本与运行状态。
+- **可靠停止**：正常退出等待 15 秒；超时且仍有 WacOSShell 时自动强制结束，不再卡在“没有按时退出”的提示框。
 - **崩溃守护**：WacOS 意外退出后自动拉起；10 分钟内最多 3 次，可在界面中关闭。
 - **双语日志**：界面与历史日志一起中英切换，PID、退出码、时长、版本号和路径等参数保持不变。
 - **双主题**：暖纸白 / 近黑，配置自动保存；状态用文字、形状和明暗表达，不依赖颜色。
@@ -93,7 +94,7 @@
 
 ### 方式 B：已有 WacOS，仅安装启动器
 
-1. 下载 `WacOSLauncher-v1.4.8.exe`，或解压 `WacOSLauncher-v1.4.8-portable.zip`。
+1. 下载 `WacOSLauncher-v1.4.9.exe`，或解压 `WacOSLauncher-v1.4.9-portable.zip`。
 2. 把 `WacOSLauncher.exe` 放到 WacOS 解压目录根部，或安装后的 `%LOCALAPPDATA%\Programs\WacOS` 目录。
 3. 双击运行。关闭窗口只关闭启动器，WacOS 继续运行。
 
@@ -160,7 +161,7 @@ build.ps1
 
 ## 验证
 
-v1.4.8 已完成干净 clone 构建、单实例、`--status`、主题切换、中英文切换、历史日志双语回放和自动重启回归；完整包已完成打包与归档内容校验。详见 [docs/verification.md](docs/verification.md)。
+v1.4.9 已完成干净目录构建、单实例、`--status`、主题切换、中英文切换、历史日志双语回放、正常退出与卡死强制结束回归；完整包已完成打包与归档内容校验，内嵌启动器 SHA-256 与发布资产一致。详见 [docs/verification.md](docs/verification.md)。
 
 ## 参与
 

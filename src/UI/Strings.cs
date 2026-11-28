@@ -123,6 +123,8 @@ namespace WacOSLauncher
                 "Auto-restart reached 3 times in 10 minutes; supervision paused. Check the system log or reinstall WacOS.");
             Add("log.newInstance", "检测到新的 WacOS 进程（PID {0}），已接管守护", "New WacOS process detected (PID {0}); now supervising");
             Add("log.stopOk", "WacOS 已退出，Windows 桌面已恢复。", "WacOS quit; the Windows desktop is restored.");
+            Add("log.stopForceFallback", "WacOS 未在 {0} 秒内退出，改为强制结束。", "WacOS did not quit within {0} seconds; forcing it to stop.");
+            Add("log.stopForced", "WacOS 已强制结束。若桌面未恢复，请按 Ctrl+Alt+Shift+F11。", "WacOS was force-closed. If the desktop is not restored, press Ctrl+Alt+Shift+F11.");
             Add("log.forceKilled", "已强制结束 {0} 个进程。", "Force-closed {0} process(es).");
             Add("log.fixBegin", "开始修复重复实例（主实例 {0} 个）", "Fixing duplicates ({0} main instances)");
             Add("log.fixQuitFail", "请求 WacOS 退出失败：{0}", "Could not ask WacOS to quit: {0}");

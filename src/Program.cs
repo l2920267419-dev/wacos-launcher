@@ -118,7 +118,7 @@ namespace WacOSLauncher
             }
             else if (mode == "stop")
             {
-                bool ok = ShellManager.Stop(force ? 0 : 25000, force, out error);
+                bool ok = ShellManager.Stop(force ? 0 : 15000, force, out error);
                 if (!ok)
                 {
                     code = 3;

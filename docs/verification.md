@@ -1,7 +1,14 @@
 # 验证记录
 
-版本：**v1.4.8**  
+版本：**v1.4.9**  
 平台：Windows 11，.NET Framework 4.x，PowerShell 7
+
+## v1.4.9 停止兜底
+
+- 针对无窗口、无 `ShellMensagens` 的残留 WacOSShell 进程，`--stop` 在 15 秒后自动强制结束 2 个进程，退出码 0。
+- 健康 WacOS 点击“退出 WacOS”后正常退出，Windows 桌面恢复，日志记录 `WacOS 已退出，Windows 桌面已恢复。`
+- 停止判定以进程表为准；即使 `Scan` 将主进程误判为辅助进程，只要 WacOSShell 存在就不会提前返回成功。
+- 强制结束与正常退出均写入 `launcher.log`。
 
 ## 构建
 

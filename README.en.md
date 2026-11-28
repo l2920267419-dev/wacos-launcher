@@ -34,8 +34,7 @@
 - **Upstream core**: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52, `WacOSShell` and Apple kernel/components.
 - **Added here**: graphical interface, launcher, process status, bilingual logs, light/dark themes, single-instance behavior and a CLI.
 - **No kernel replacement**: the project does not rewrite the WacOS core or modify `WacOSShell`; it only provides a GUI and orchestration layer.
-- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.8` single-file launcher is for machines that already have WacOS.
-- **Relationship**: this is a fan-made derivative/GUI shell, not WacOS official and not Apple Inc.
+- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.9` single-file launcher is for machines that already have WacOS.
 
 ## Download
 
@@ -47,7 +46,7 @@ The complete package (WacOS build-52 plus the launcher carrying the official log
 |---|---|---|
 | [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-52/WacOS-build-52.zip) | 179.3 MB | Root folder `WacOS`, 1,219 files; includes `WacOSShell`, `WacOSSetup`, the launcher, fonts, sounds, icons, cursors, utility scripts and `README-FIRST.txt` |
 
-The complete package is governed by the upstream WacOS terms, Apple component terms and third-party asset terms, **not by this repository's MIT license**. SHA-256: `689eec1ef7254dd3fea0e1996a32447aeaa61cd0128b5e0fdd391bcabccfc369`. See the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52).
+The complete package is governed by the upstream WacOS terms, Apple component terms and third-party asset terms, **not by this repository's MIT license**. SHA-256: `7FA19E46A2149E2145C1EB3B3D882A321D7CD52489C99A940954CEAA874702C1`. See the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52).
 
 ### Launcher only (WacOS already installed)
 
@@ -55,10 +54,10 @@ The launcher itself is a single-file GUI shell. If WacOS is already installed, d
 
 | Format | File | Contents |
 |---|---|---|
-| Portable EXE | [`WacOSLauncher-v1.4.8.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8.exe) | Single file, run directly |
-| Portable ZIP | [`WacOSLauncher-v1.4.8-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-portable.zip) | EXE + Chinese guide + LICENSE |
-| Source ZIP | [`WacOSLauncher-v1.4.8-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-source.zip) | Full source, build script, icon, docs and screenshots |
-| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/SHA256SUMS.txt) | SHA-256 for all three launcher assets above |
+| Portable EXE | [`WacOSLauncher-v1.4.9.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9.exe) | Single file, run directly |
+| Portable ZIP | [`WacOSLauncher-v1.4.9-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-portable.zip) | EXE + Chinese guide + LICENSE |
+| Source ZIP | [`WacOSLauncher-v1.4.9-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-source.zip) | Full source, build script, icon, docs and screenshots |
+| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/SHA256SUMS.txt) | SHA-256 for all three launcher assets above |
 
 See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for launcher assets.
 
@@ -74,6 +73,7 @@ See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launc
 
 - **Visual GUI shell**: a graphical layer for WacOS start, stop, restart and status queries in one window.
 - **Start, stop and restart** WacOS with live process count, build version and state.
+- **Reliable stop**: waits 15 seconds for a graceful quit; if WacOSShell is still present, it force-closes the remaining processes instead of leaving the "WacOS did not quit in time" dialog.
 - **Crash guard**: restarts WacOS after an unexpected exit, up to 3 times in 10 minutes; can be disabled.
 - **Bilingual logs**: existing and new log lines switch between Chinese and English while preserving PID, exit code, duration, version and paths.
 - **Two themes**: warm paper white and near black, saved across launches; state is conveyed by text and shape, not color alone.
@@ -93,7 +93,7 @@ See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launc
 
 ### Option B: WacOS already installed, launcher only
 
-1. Download `WacOSLauncher-v1.4.8.exe`, or extract `WacOSLauncher-v1.4.8-portable.zip`.
+1. Download `WacOSLauncher-v1.4.9.exe`, or extract `WacOSLauncher-v1.4.9-portable.zip`.
 2. Place `WacOSLauncher.exe` next to the WacOS folder, or in `%LOCALAPPDATA%\Programs\WacOS`.
 3. Double-click it. Closing the launcher does not close WacOS.
 
@@ -160,7 +160,7 @@ build.ps1
 
 ## Verification
 
-v1.4.8 has been checked with a clean clone build, single-instance launch, `--status`, theme switching, language switching, historical log replay and auto-restart; the complete package was verified at archive and file level. See [docs/verification.md](docs/verification.md).
+v1.4.9 has been checked with a clean-directory build, single-instance launch, `--status`, theme switching, language switching, historical log replay, graceful stop and stuck-process force-stop; the complete package was verified at archive, file and embedded-launcher-hash level. See [docs/verification.md](docs/verification.md).
 
 ## Contributing
 

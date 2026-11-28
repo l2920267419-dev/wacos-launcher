@@ -928,7 +928,7 @@ namespace WacOSLauncher
             {
                 _stopping = true;
                 string err = null;
-                bool ok = ShellManager.Stop(25000, false, out err);
+                bool ok = ShellManager.Stop(15000, false, out err);
                 _stopping = false;
                 return ok ? null : err;
             });

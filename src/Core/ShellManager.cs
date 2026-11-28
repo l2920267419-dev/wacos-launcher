@@ -315,9 +315,16 @@ namespace WacOSLauncher
 
         public static bool Stop(int timeoutMs, bool force, out string error)
         {
+            return Stop(timeoutMs, force, true, out error);
+        }
+
+        public static bool Stop(int timeoutMs, bool force, bool forceOnTimeout, out string error)
+        {
             error = null;
             ShellInfo si = Scan();
-            if (!si.Running) return true;
+            // Scan 依赖窗口/WMI 识别主进程；僵尸进程可能被当成辅助进程。
+            // 只要进程表里还有 WacOSShell，就不能直接判定为已停止。
+            if (!si.Running && !AnyRunning()) return true;
 
             if (force) return KillAll(out error);
 
@@ -347,18 +354,33 @@ namespace WacOSLauncher
                     return true;
                 }
                 tick++;
-                if (tick % 6 == 0 && !Scan().Running)
+                if (tick % 6 == 0 && !AnyRunning())
                 {
                     Log.Write(Strings.T("log.stopOk"));
                     return true;
                 }
             }
 
-            if (!Scan().Running)
+            if (!AnyRunning())
             {
                 Log.Write(Strings.T("log.stopOk"));
                 return true;
             }
+
+            // WacOSShell 有时已经完成桌面恢复，但主进程仍卡在退出流程里。
+            // 正常退出失败后自动强制结束，避免把用户卡在“没有按时退出”的提示框里。
+            if (forceOnTimeout)
+            {
+                Log.Write(Strings.F("log.stopForceFallback", Math.Max(1, timeoutMs / 1000)));
+                if (KillAll(out error))
+                {
+                    Log.Write(Strings.T("log.stopForced"));
+                    return true;
+                }
+                if (error == null) error = Strings.T("msg.forceRest");
+                return false;
+            }
+
             error = Strings.T("msg.stopTimeout");
             return false;
         }
@@ -367,7 +389,7 @@ namespace WacOSLauncher
         {
             error = null;
             string stopError = null;
-            if (!Stop(25000, force, out stopError))
+            if (!Stop(15000, force, out stopError))
             {
                 error = stopError;
                 return false;

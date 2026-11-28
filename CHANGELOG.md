@@ -1,5 +1,12 @@
 # 更新记录
 
+## v1.4.9
+
+- 修复“退出 WacOS 没有按时退出”：正常退出等待从 25 秒缩短为 15 秒，超时且进程表中仍有 `WacOSShell` 时自动强制结束，不再只弹提示框。
+- 停止判定改为以进程表为准，避免窗口句柄 / WMI 把卡住的主进程误判成辅助进程而提前判定“已停止”。
+- 强制结束写入 `launcher.log`；正常退出继续走 WacOS 自己的桌面恢复流程。
+- 版本更新为 1.4.9.0，重新构建并验证正常退出、卡死强制结束、启动与停止回归。
+
 ## v1.4.8
 
 - 拆分核心与控件源码：`Core.cs` 拆为 `Env / Config / Log / ShellInfo / ShellManager`，`Controls.cs` 拆为 `Gfx / RoundedButton / BrandMark / CardPanel / StatusCard / SwitchControl / LogView`。
