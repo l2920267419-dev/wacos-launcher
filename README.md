@@ -41,7 +41,7 @@
 
 ### 完整 WacOS 稳定包
 
-完整包（WacOS build-52 + 官方 logo 启动器）单独发布在 [`wacos-build-52` Release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，包含 `WacOSShell`、`WacOSSetup`、字体、音效、图标与启动器。该包遵循 WacOS 上游许可及第三方素材条款，**不适用本仓库的 MIT License**。
+完整包（WacOS build-52 + 官方 logo 启动器）单独发布在 [`wacos-build-52` Release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，提供两种压缩方式：`WacOS-Stable-build-52.zip` 为完整目录包，`WacOS-All-in-One-build-52.zip` 额外包含 `Release/` 安装器、启动器、校验与说明。包内含 `WacOSShell`、`WacOSSetup`、字体、音效、图标与启动器；遵循 WacOS 上游许可及第三方素材条款，**不适用本仓库的 MIT License**。
 
 > 系统要求：Windows 11（WacOS 本体要求）；启动器基于系统自带的 .NET Framework 4.x，不需要额外运行时。程序未签名，首次运行可能触发 SmartScreen，可选择“更多信息 → 仍要运行”。
 

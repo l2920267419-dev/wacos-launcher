@@ -39,7 +39,7 @@ See the [latest release](https://github.com/l2920267419-dev/wacos-launcher/relea
 
 ### Complete WacOS stable package
 
-The complete package (WacOS build-52 plus the official-logo launcher) is published separately in the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52). It contains `WacOSShell`, `WacOSSetup`, fonts, sounds, icons and the launcher, and is governed by the upstream WacOS terms and third-party asset terms, **not by this repository's MIT license**.
+The complete package (WacOS build-52 plus the official-logo launcher) is published separately in the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), in two archive forms: `WacOS-Stable-build-52.zip` (the complete folder) and `WacOS-All-in-One-build-52.zip` (also includes a `Release/` folder with the installer, launcher, checksums and notes). It contains `WacOSShell`, `WacOSSetup`, fonts, sounds, icons and the launcher, and is governed by the upstream WacOS terms and third-party asset terms, **not by this repository's MIT license**.
 
 > Requirements: Windows 11 (required by WacOS itself). The launcher uses the built-in .NET Framework 4.x and needs no extra runtime. It is unsigned; SmartScreen may appear on first run.
 
