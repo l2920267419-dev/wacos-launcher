@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/wacos-256.png" width="112" alt="WacOS Launcher">
   <h1>WacOS Launcher</h1>
-  <p><strong>A lightweight launcher and complete stable package for the WacOS desktop shell</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · build-52</p>
+  <p><strong>An unofficial lightweight launcher and complete stable package built on the WacOS core</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · build-52</p>
   <p>
     <a href="https://github.com/l2920267419-dev/wacos-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/l2920267419-dev/wacos-launcher?style=flat-square&amp;label=release" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/l2920267419-dev/wacos-launcher?style=flat-square" alt="License"></a>
@@ -18,7 +18,7 @@
 </div>
 
 > [!IMPORTANT]
-> This is an **unofficial** project and is not affiliated with the WacOS author renzyxx or Apple Inc. The source repository does not bundle or redistribute WacOS source code or binaries; a complete WacOS stable package is published separately under the upstream WacOS terms in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), not under this repository's MIT license. The public launcher build uses the project's own **W mark**, not the official WacOS logo.
+> This is an **unofficial** project and is not affiliated with the WacOS author renzyxx or Apple Inc. The launcher invokes and runs on the WacOSShell core; the complete stable package uses renzyxx's WacOS build-52 core and companion programs and is published separately under his written permission in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52). It is not MIT-licensed. The source repository contains only the launcher, not WacOS source code; WacOS itself and third-party assets in the complete package remain under their own terms. The open-source W-mark launcher build uses the project's own **W mark**; the official-logo launcher ships only in the authorized complete package.
 
 <p align="center">
   <img src="docs/screenshots/public-en.png" width="720" alt="WacOS Launcher dark English UI">

@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/wacos-256.png" width="112" alt="WacOS Launcher">
   <h1>WacOS Launcher</h1>
-  <p><strong>WacOS 桌面环境的轻量启动器与完整稳定包</strong><br>单文件 · 免管理员权限 · 中英双语 · 深浅主题 · build-52 完整包</p>
+  <p><strong>基于 WacOS 核心的非官方轻量启动器与完整稳定包</strong><br>单文件 · 免管理员权限 · 中英双语 · 深浅主题 · build-52 完整包</p>
   <p>
     <a href="https://github.com/l2920267419-dev/wacos-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/l2920267419-dev/wacos-launcher?style=flat-square&amp;label=release" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/l2920267419-dev/wacos-launcher?style=flat-square" alt="License"></a>
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> 这是**非官方**项目，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。仓库源码不包含、也不分发 WacOS 源码或二进制；完整 WacOS 稳定包按上游许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，其许可与本仓库 MIT 不同。启动器公开版使用项目自有的 **W 标记**，不包含 WacOS 官方 logo。
+> 这是**非官方**项目，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。启动器调用并基于 WacOSShell 核心运行；完整稳定包使用 renzyxx 的 WacOS build-52 核心与配套程序，按上游书面许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，不是 MIT 项目。仓库源码只包含启动器，不包含 WacOS 源码；完整包内的 WacOS 本体及第三方素材遵循各自许可。启动器的开源 W 版使用项目自有 **W 标记**；含官方 logo 的启动器只随已授权完整包发布。
 
 <p align="center">
   <img src="docs/screenshots/public-dark.png" width="720" alt="WacOS Launcher 深色中文界面">
