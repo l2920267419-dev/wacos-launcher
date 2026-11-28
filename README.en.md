@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/wacos-256.png" width="112" alt="WacOS Launcher">
   <h1>WacOS Launcher</h1>
-  <p><strong>An unofficial WacOS derivative GUI shell: visual interface + complete build-52 package</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · complete package</p>
+  <p><strong>Unofficial WacOS derivative GUI shell: visual interface + complete build-52 package</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · GUI shell</p>
   <p>
     <a href="https://github.com/l2920267419-dev/wacos-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/l2920267419-dev/wacos-launcher?style=flat-square&amp;label=release" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/l2920267419-dev/wacos-launcher?style=flat-square" alt="License"></a>
@@ -9,9 +9,12 @@
     <img src="https://img.shields.io/badge/.NET%20Framework-4.x-512bd4?style=flat-square" alt=".NET Framework">
   </p>
   <p>
+    <a href="#what-this-is">What this is</a> ·
     <a href="#download">Download</a> ·
+    <a href="#interface">Interface</a> ·
     <a href="#features">Features</a> ·
     <a href="#quick-start">Quick start</a> ·
+    <a href="#cli">CLI</a> ·
     <a href="#build-from-source">Build</a> ·
     <a href="README.md">中文</a>
   </p>
@@ -21,30 +24,55 @@
 > This is an **unofficial WacOS derivative / fan project**, not affiliated with the WacOS author renzyxx or Apple Inc. It uses renzyxx's WacOS core and Apple kernel/components, then adds a visual graphical interface — a **GUI shell** layered over WacOS, not an official WacOS client. The launcher code is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The complete build-52 package is published separately under upstream written permission in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), and is not an MIT project. The source repository contains only the launcher; the complete package includes WacOS and third-party resources.
 
 <p align="center">
-  <img src="docs/screenshots/public-en.png" width="720" alt="WacOS Launcher dark English UI">
+  <img src="docs/screenshots/public-en.png" width="720" alt="WacOS Launcher unofficial GUI shell, dark English UI">
 </p>
+
+## What this is
+
+**WacOS Launcher is an unofficial WacOS derivative, not an official WacOS client.** It wraps the kernel- and command-line-oriented parts of WacOS in a visual graphical interface — a **GUI shell**. The WacOS build-52 core still does the real work; this project adds launch, stop, restart, status, logs and theming on top.
+
+- **Upstream core**: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52, `WacOSShell` and Apple kernel/components.
+- **Added here**: graphical interface, launcher, process status, bilingual logs, light/dark themes, single-instance behavior and a CLI.
+- **No kernel replacement**: the project does not rewrite the WacOS core or modify `WacOSShell`; it only provides a GUI and orchestration layer.
+- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.8` single-file launcher is for machines that already have WacOS.
+- **Relationship**: this is a fan-made derivative/GUI shell, not WacOS official and not Apple Inc.
 
 ## Download
 
-Every stable version is available as both **EXE** and **ZIP**:
+### Complete WacOS derivative package (recommended)
+
+The complete package (WacOS build-52 plus the launcher carrying the official logo) is published as a single archive, with no separate installer or launcher downloads.
+
+| File | Size | Contents |
+|---|---|---|
+| [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-52/WacOS-build-52.zip) | 179.3 MB | Root folder `WacOS`, 1,219 files; includes `WacOSShell`, `WacOSSetup`, the launcher, fonts, sounds, icons, cursors, utility scripts and `README-FIRST.txt` |
+
+The complete package is governed by the upstream WacOS terms, Apple component terms and third-party asset terms, **not by this repository's MIT license**. SHA-256: `689eec1ef7254dd3fea0e1996a32447aeaa61cd0128b5e0fdd391bcabccfc369`. See the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52).
+
+### Launcher only (WacOS already installed)
+
+The launcher itself is a single-file GUI shell. If WacOS is already installed, download only the launcher:
 
 | Format | File | Contents |
 |---|---|---|
 | Portable EXE | [`WacOSLauncher-v1.4.8.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8.exe) | Single file, run directly |
 | Portable ZIP | [`WacOSLauncher-v1.4.8-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-portable.zip) | EXE + Chinese guide + LICENSE |
 | Source ZIP | [`WacOSLauncher-v1.4.8-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-source.zip) | Full source, build script, icon, docs and screenshots |
-| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/SHA256SUMS.txt) | SHA-256 for all three assets above |
+| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/SHA256SUMS.txt) | SHA-256 for all three launcher assets above |
 
-See the [latest release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for all launcher assets.
-
-### Complete WacOS stable package
-
-The complete package (WacOS build-52 plus the launcher carrying the official logo) is published as a single archive, [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-52/WacOS-build-52.zip), with no separate installer or launcher downloads. It contains `WacOSShell`, `WacOSSetup`, the launcher, fonts, sounds, icons, cursors, utility scripts and `README-FIRST.txt`, and is governed by the upstream WacOS terms, Apple component terms and third-party asset terms, **not by this repository's MIT license**.
+See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for launcher assets.
 
 > Requirements: Windows 11 (required by WacOS itself). The launcher uses the built-in .NET Framework 4.x and needs no extra runtime. It is unsigned; SmartScreen may appear on first run.
 
+## Interface
+
+| Dark / Chinese | Light / Chinese | Dark / English |
+|:--:|:--:|:--:|
+| <img src="docs/screenshots/public-dark.png" width="230" alt="GUI shell dark Chinese"> | <img src="docs/screenshots/public-light.png" width="230" alt="GUI shell light Chinese"> | <img src="docs/screenshots/public-en.png" width="230" alt="GUI shell dark English"> |
+
 ## Features
 
+- **Visual GUI shell**: a graphical layer for WacOS start, stop, restart and status queries in one window.
 - **Start, stop and restart** WacOS with live process count, build version and state.
 - **Crash guard**: restarts WacOS after an unexpected exit, up to 3 times in 10 minutes; can be disabled.
 - **Bilingual logs**: existing and new log lines switch between Chinese and English while preserving PID, exit code, duration, version and paths.
@@ -55,6 +83,15 @@ The complete package (WacOS build-52 plus the launcher carrying the official log
 - **Accessible custom controls**: AccessibleRole/Name, tab order, Space/Enter activation and focus cues are kept.
 
 ## Quick start
+
+### Option A: complete package (recommended)
+
+1. Download `WacOS-build-52.zip`.
+2. Extract it anywhere, preferably outside the system drive.
+3. Run `WacOSSetup.exe` in the root folder and follow the installer.
+4. After the installer finishes, run `WacOS启动器.exe` from the root folder.
+
+### Option B: WacOS already installed, launcher only
 
 1. Download `WacOSLauncher-v1.4.8.exe`, or extract `WacOSLauncher-v1.4.8-portable.zip`.
 2. Place `WacOSLauncher.exe` next to the WacOS folder, or in `%LOCALAPPDATA%\Programs\WacOS`.
@@ -89,17 +126,49 @@ pwsh -NoProfile -File .\build.ps1
 
 Output: `bin\WacOSLauncher.exe`. `build.ps1` is UTF-8; Windows PowerShell 5.1 may fail on its BOM-less UTF-8, so use `pwsh`.
 
+## Project structure
+
+```text
+src/
+├─ Program.cs            entry, single instance, CLI
+├─ AssemblyInfo.cs       version metadata
+├─ Core/
+│  ├─ Env.cs             paths, environment, version
+│  ├─ Config.cs          config load/save
+│  ├─ Log.cs             log writer and events
+│  ├─ ShellInfo.cs       WacOS state model
+│  └─ ShellManager.cs    process scan, start, exit, recovery
+└─ UI/
+   ├─ LauncherForm.cs    window, theme, language, actions, guard
+   ├─ Strings.cs         Chinese/English strings
+   ├─ LogText.cs         bilingual historical log replay
+   ├─ Theme.cs           light/dark palette
+   └─ Controls/          custom buttons, brand block, status card, switch, log view
+assets/wacos.ico         multi-size W icon
+docs/                    verification notes and screenshots
+app.manifest
+build.ps1
+```
+
+## Design notes
+
+- 40px outer margin, sections 01 / 02 / 03, a 640×164 rounded control card; window 726×749.
+- Dark log view: near-black background, off-white text; light log view: warm-white background, dark text; timestamps muted.
+- `LogText` compiles log templates into Chinese→English and English→Chinese regexes; switching language repaints existing lines without rewriting the log file.
+- Status refresh runs on a background thread with a 6-second cache and lightweight process enumeration; no disk polling while idle.
+- Rounded paths for cards and logs are cached by size; timers, log events and tooltips are released when the window closes.
+
 ## Verification
 
-v1.4.8 has been checked with a clean clone build, single-instance launch, `--status`, theme switching, language switching, historical log replay and auto-restart. See [docs/verification.md](docs/verification.md).
+v1.4.8 has been checked with a clean clone build, single-instance launch, `--status`, theme switching, language switching, historical log replay and auto-restart; the complete package was verified at archive and file level. See [docs/verification.md](docs/verification.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run `build.ps1` before submitting and include your test environment and reproduction steps.
+Issues and pull requests are welcome. Please run `build.ps1` before submitting and include your test environment and reproduction steps. For WacOS core or Apple component issues, please report them upstream first; this project only maintains the GUI shell and launcher code.
 
 ## License
 
-Code and original repository assets are released under the [MIT License](LICENSE). The WacOS name, the WacOS core, Apple kernel/components, the official logo, the complete WacOS stable package and third-party assets belong to their respective owners; the `wacos-build-52` release is published under the upstream WacOS terms, Apple component terms and third-party authorizations, not under this repository's MIT license.
+Code and original repository assets are released under the [MIT License](LICENSE). The WacOS name, the WacOS core, Apple kernel/components, the official logo, the complete WacOS package and third-party assets belong to their respective owners; the `wacos-build-52` release is published under the upstream WacOS terms, Apple component terms and third-party authorizations, not under this repository's MIT license.
 
 ---
 
