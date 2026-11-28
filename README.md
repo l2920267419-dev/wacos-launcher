@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> 这是**非官方**项目，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。仓库不包含、也不分发 WacOS 源码或二进制。公开版使用项目自有的 **W 标记**，不包含 WacOS 官方 logo；官方 logo 的再分发需取得原作者许可。
+> 这是**非官方**项目，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。仓库源码不包含、也不分发 WacOS 源码或二进制；完整 WacOS 稳定包按上游许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，其许可与本仓库 MIT 不同。启动器公开版使用项目自有的 **W 标记**，不包含 WacOS 官方 logo。
 
 <p align="center">
   <img src="docs/screenshots/public-dark.png" width="720" alt="WacOS Launcher 深色中文界面">
@@ -37,7 +37,11 @@
 | 源码包 | [`WacOSLauncher-v1.4.8-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-source.zip) | 完整源码、构建脚本、图标、文档与截图 |
 | 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/SHA256SUMS.txt) | 上述三个资产的 SHA-256 |
 
-前往 [最新 Release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) 获取全部资产。
+前往 [最新 Release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) 获取全部启动器资产。
+
+### 完整 WacOS 稳定包
+
+完整包（WacOS build-52 + 官方 logo 启动器）单独发布在 [`wacos-build-52` Release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，包含 `WacOSShell`、`WacOSSetup`、字体、音效、图标与启动器。该包遵循 WacOS 上游许可及第三方素材条款，**不适用本仓库的 MIT License**。
 
 > 系统要求：Windows 11（WacOS 本体要求）；启动器基于系统自带的 .NET Framework 4.x，不需要额外运行时。程序未签名，首次运行可能触发 SmartScreen，可选择“更多信息 → 仍要运行”。
 
@@ -135,7 +139,7 @@ v1.4.8 已完成干净 clone 构建、单实例、`--status`、主题切换、�
 
 ## 许可证
 
-代码与仓库内自有素材使用 [MIT License](LICENSE)。WacOS 名称、官方 logo 及其他上游素材的权利归其各自所有者；本仓库和 Release 资产不包含这些官方素材。
+代码与仓库内自有素材使用 [MIT License](LICENSE)。WacOS 名称、官方 logo、WacOS 完整稳定包及第三方素材的权利归其各自所有者；`wacos-build-52` Release 按 WacOS 上游许可以及第三方素材授权单独发布，不适用本仓库的 MIT License。
 
 ---
 

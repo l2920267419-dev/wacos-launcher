@@ -18,7 +18,7 @@
 </div>
 
 > [!IMPORTANT]
-> This is an **unofficial** project and is not affiliated with the WacOS author renzyxx or Apple Inc. It does not bundle or redistribute WacOS source code or binaries. The public build uses the project's own **W mark**, not the official WacOS logo; redistribution of the official logo requires permission from its author.
+> This is an **unofficial** project and is not affiliated with the WacOS author renzyxx or Apple Inc. The source repository does not bundle or redistribute WacOS source code or binaries; a complete WacOS stable package is published separately under the upstream WacOS terms in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), not under this repository's MIT license. The public launcher build uses the project's own **W mark**, not the official WacOS logo.
 
 <p align="center">
   <img src="docs/screenshots/public-en.png" width="720" alt="WacOS Launcher dark English UI">
@@ -35,7 +35,11 @@ Every stable version is available as both **EXE** and **ZIP**:
 | Source ZIP | [`WacOSLauncher-v1.4.8-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/WacOSLauncher-v1.4.8-source.zip) | Full source, build script, icon, docs and screenshots |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.8/SHA256SUMS.txt) | SHA-256 for all three assets above |
 
-See the [latest release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for all assets.
+See the [latest release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for all launcher assets.
+
+### Complete WacOS stable package
+
+The complete package (WacOS build-52 plus the official-logo launcher) is published separately in the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52). It contains `WacOSShell`, `WacOSSetup`, fonts, sounds, icons and the launcher, and is governed by the upstream WacOS terms and third-party asset terms, **not by this repository's MIT license**.
 
 > Requirements: Windows 11 (required by WacOS itself). The launcher uses the built-in .NET Framework 4.x and needs no extra runtime. It is unsigned; SmartScreen may appear on first run.
 
@@ -95,7 +99,7 @@ Issues and pull requests are welcome. Please run `build.ps1` before submitting a
 
 ## License
 
-Code and original repository assets are released under the [MIT License](LICENSE). The WacOS name, official logo and other upstream assets belong to their respective owners; this repository and its release assets do not include them.
+Code and original repository assets are released under the [MIT License](LICENSE). The WacOS name, official logo, the complete WacOS stable package and third-party assets belong to their respective owners; the `wacos-build-52` release is published under the upstream WacOS terms and third-party authorizations, not under this repository's MIT license.
 
 ---
 
