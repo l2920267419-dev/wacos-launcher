@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/wacos-256.png" width="112" alt="WacOS Launcher">
   <h1>WacOS Launcher</h1>
-  <p><strong>A lightweight launcher for the WacOS desktop shell</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes</p>
+  <p><strong>A lightweight launcher and complete stable package for the WacOS desktop shell</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · build-52</p>
   <p>
     <a href="https://github.com/l2920267419-dev/wacos-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/l2920267419-dev/wacos-launcher?style=flat-square&amp;label=release" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/l2920267419-dev/wacos-launcher?style=flat-square" alt="License"></a>
