@@ -1,6 +1,6 @@
 # 验证记录
 
-版本：**v1.4.9**  
+版本：**v1.4.9**
 平台：Windows 11，.NET Framework 4.x，PowerShell 7
 
 ## v1.4.9 停止兜底
