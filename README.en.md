@@ -21,7 +21,7 @@
 </div>
 
 > [!IMPORTANT]
-> This is an **unofficial WacOS derivative / fan project**, not affiliated with the WacOS author renzyxx or Apple Inc. It uses renzyxx's WacOS core and Apple kernel/components, then adds a visual graphical interface — a **GUI shell** layered over WacOS, not an official WacOS client. The launcher code is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The complete build-52 package is published separately under upstream written permission in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), and is not an MIT project. The source repository contains only the launcher; the complete package includes WacOS and third-party resources.
+> This is an **unofficial WacOS derivative / fan project**. It uses renzyxx's WacOS core and Apple kernel/components, then adds a visual graphical interface — a **GUI shell** layered over WacOS. The launcher code is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The complete build-52 package is published separately under upstream written permission in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), and is not an MIT project. The source repository contains only the launcher; the complete package includes WacOS and third-party resources.
 
 <p align="center">
   <img src="docs/screenshots/public-en.png" width="720" alt="WacOS Launcher unofficial GUI shell, dark English UI">
@@ -29,7 +29,7 @@
 
 ## What this is
 
-**WacOS Launcher is an unofficial WacOS derivative, not an official WacOS client.** It wraps the kernel- and command-line-oriented parts of WacOS in a visual graphical interface — a **GUI shell**. The WacOS build-52 core still does the real work; this project adds launch, stop, restart, status, logs and theming on top.
+**WacOS Launcher is an unofficial WacOS derivative.** It wraps the kernel- and command-line-oriented parts of WacOS in a visual graphical interface — a **GUI shell**. The WacOS build-52 core still does the real work; this project adds launch, stop, restart, status, logs and theming on top.
 
 - **Upstream core**: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52, `WacOSShell` and Apple kernel/components.
 - **Added here**: graphical interface, launcher, process status, bilingual logs, light/dark themes, single-instance behavior and a CLI.

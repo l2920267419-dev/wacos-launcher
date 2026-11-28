@@ -22,7 +22,7 @@
 </div>
 
 > [!IMPORTANT]
-> 这是**非官方二创 / 衍生项目**，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。项目使用 renzyxx 的 WacOS 内核及 Apple 内核/组件，在此之上新增可视化图形界面，属于 **GUI 套壳**，不是 WacOS 官方客户端。启动器代码采用 MIT；WacOS 本体、Apple 组件及第三方素材遵循各自许可。完整 build-52 包按上游书面许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，不是 MIT 项目。仓库源码只包含启动器；完整包内包含 WacOS 及第三方资源。
+> 这是**非官方二创 / 衍生项目**。项目使用 renzyxx 的 WacOS 内核及 Apple 内核/组件，在此之上新增可视化图形界面，属于 **GUI 套壳**。启动器代码采用 MIT；WacOS 本体、Apple 组件及第三方素材遵循各自许可。完整 build-52 包按上游书面许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，不是 MIT 项目。仓库源码只包含启动器；完整包内包含 WacOS 及第三方资源。
 
 <p align="center">
   <img src="docs/screenshots/public-dark.png" width="720" alt="WacOS Launcher 二创 GUI 套壳 深色中文界面">
@@ -30,13 +30,12 @@
 
 ## 项目定位
 
-**WacOS Launcher 是 WacOS 的非官方二创 / 衍生项目，不是 WacOS 官方客户端。** 它把原本偏内核、命令行的 WacOS 操作，包装成可视化图形界面，也就是一个 **GUI 套壳**：内核仍由 WacOS build-52 提供，本项目负责启动、停止、重启、状态展示、日志和主题。
+**WacOS Launcher 是 WacOS 的非官方二创 / 衍生项目。** 它把原本偏内核、命令行的 WacOS 操作，包装成可视化图形界面，也就是一个 **GUI 套壳**：内核仍由 WacOS build-52 提供，本项目负责启动、停止、重启、状态展示、日志和主题。
 
 - **上游内核**：[renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52、`WacOSShell` 及 Apple 内核/组件。
 - **本项目新增**：可视化界面、启动器、进程状态、双语日志、深浅主题、单实例和命令行。
 - **不替代内核**：项目不重写 WacOS 内核，也不修改 `WacOSShell`；只在外层提供图形化操作与调度。
 - **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.8` 单文件启动器供已经安装 WacOS 的环境单独使用。
-- **关系声明**：本项目是二创套壳，不代表 WacOS 官方，也不代表 Apple Inc.。
 
 ## 下载
 
