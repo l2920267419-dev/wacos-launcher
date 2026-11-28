@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/wacos-256.png" width="112" alt="WacOS Launcher">
   <h1>WacOS Launcher</h1>
-  <p><strong>基于 WacOS 核心的非官方轻量启动器与完整稳定包</strong><br>单文件 · 免管理员权限 · 中英双语 · 深浅主题 · build-52 完整包</p>
+  <p><strong>WacOS 二创 GUI 套壳：可视化图形界面与 build-52 完整稳定包</strong><br>单文件 · 免管理员权限 · 中英双语 · 深浅主题 · 完整包</p>
   <p>
     <a href="https://github.com/l2920267419-dev/wacos-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/l2920267419-dev/wacos-launcher?style=flat-square&amp;label=release" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/l2920267419-dev/wacos-launcher?style=flat-square" alt="License"></a>
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> 这是**非官方**项目，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。启动器调用并基于 WacOSShell 核心运行；完整稳定包使用 renzyxx 的 WacOS build-52 核心与配套程序，按上游书面许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，不是 MIT 项目。仓库源码只包含启动器，不包含 WacOS 源码；完整包内的 WacOS 本体及第三方素材遵循各自许可。启动器的开源 W 版使用项目自有 **W 标记**；含官方 logo 的启动器只随已授权完整包发布。
+> 这是**非官方二创 / 衍生项目**，与 WacOS 作者 renzyxx、Apple Inc. 均无隶属关系。项目使用 renzyxx 的 WacOS 内核及 Apple 内核/组件，新增可视化图形界面，属于 **GUI 套壳**，不是 WacOS 官方客户端。启动器代码采用 MIT；WacOS 本体、Apple 组件及第三方素材遵循各自许可。完整 build-52 稳定包按上游书面许可单独发布在 [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，不是 MIT 项目。仓库源码只包含启动器；完整包内包含 WacOS 及第三方资源。
 
 <p align="center">
   <img src="docs/screenshots/public-dark.png" width="720" alt="WacOS Launcher 深色中文界面">
@@ -41,7 +41,7 @@
 
 ### 完整 WacOS 稳定包
 
-完整包（WacOS build-52 + 官方 logo 启动器）单独发布在 [`wacos-build-52` Release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52)，提供两种压缩方式：`WacOS-Stable-build-52.zip` 为完整目录包，`WacOS-All-in-One-build-52.zip` 额外包含 `Release/` 安装器、启动器、校验与说明。包内含 `WacOSShell`、`WacOSSetup`、字体、音效、图标与启动器；遵循 WacOS 上游许可及第三方素材条款，**不适用本仓库的 MIT License**。
+完整包（WacOS build-52 + 含官方 logo 的启动器）以单一压缩包 [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-52/WacOS-build-52.zip) 发布，不再拆分安装器、启动器单独下载。包内含 `WacOSShell`、`WacOSSetup`、`WacOS启动器`、字体、音效、图标、光标、工具脚本和 `README-FIRST.txt`；遵循 WacOS 上游许可、Apple 组件条款及第三方素材条款，**不适用本仓库的 MIT License**。
 
 > 系统要求：Windows 11（WacOS 本体要求）；启动器基于系统自带的 .NET Framework 4.x，不需要额外运行时。程序未签名，首次运行可能触发 SmartScreen，可选择“更多信息 → 仍要运行”。
 
@@ -139,7 +139,7 @@ v1.4.8 已完成干净 clone 构建、单实例、`--status`、主题切换、�
 
 ## 许可证
 
-代码与仓库内自有素材使用 [MIT License](LICENSE)。WacOS 名称、官方 logo、WacOS 完整稳定包及第三方素材的权利归其各自所有者；`wacos-build-52` Release 按 WacOS 上游许可以及第三方素材授权单独发布，不适用本仓库的 MIT License。
+代码与仓库内自有素材使用 [MIT License](LICENSE)。WacOS 名称、WacOS 内核、Apple 内核/组件、官方 logo、WacOS 完整稳定包及第三方素材的权利归其各自所有者；`wacos-build-52` Release 按 WacOS 上游许可、Apple 组件条款以及第三方素材授权单独发布，不适用本仓库的 MIT License。
 
 ---
 

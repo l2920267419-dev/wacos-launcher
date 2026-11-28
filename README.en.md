@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/wacos-256.png" width="112" alt="WacOS Launcher">
   <h1>WacOS Launcher</h1>
-  <p><strong>An unofficial lightweight launcher and complete stable package built on the WacOS core</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · build-52</p>
+  <p><strong>An unofficial WacOS derivative GUI shell: visual interface + complete build-52 package</strong><br>Single file · No admin rights · English / 中文 · Light / dark themes · complete package</p>
   <p>
     <a href="https://github.com/l2920267419-dev/wacos-launcher/releases/latest"><img src="https://img.shields.io/github/v/release/l2920267419-dev/wacos-launcher?style=flat-square&amp;label=release" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/l2920267419-dev/wacos-launcher?style=flat-square" alt="License"></a>
@@ -18,7 +18,7 @@
 </div>
 
 > [!IMPORTANT]
-> This is an **unofficial** project and is not affiliated with the WacOS author renzyxx or Apple Inc. The launcher invokes and runs on the WacOSShell core; the complete stable package uses renzyxx's WacOS build-52 core and companion programs and is published separately under his written permission in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52). It is not MIT-licensed. The source repository contains only the launcher, not WacOS source code; WacOS itself and third-party assets in the complete package remain under their own terms. The open-source W-mark launcher build uses the project's own **W mark**; the official-logo launcher ships only in the authorized complete package.
+> This is an **unofficial WacOS derivative / fan project**, not affiliated with the WacOS author renzyxx or Apple Inc. It uses renzyxx's WacOS core and Apple kernel/components, then adds a visual graphical interface — a **GUI shell** layered over WacOS, not an official WacOS client. The launcher code is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The complete build-52 package is published separately under upstream written permission in [`wacos-build-52`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), and is not an MIT project. The source repository contains only the launcher; the complete package includes WacOS and third-party resources.
 
 <p align="center">
   <img src="docs/screenshots/public-en.png" width="720" alt="WacOS Launcher dark English UI">
@@ -39,7 +39,7 @@ See the [latest release](https://github.com/l2920267419-dev/wacos-launcher/relea
 
 ### Complete WacOS stable package
 
-The complete package (WacOS build-52 plus the official-logo launcher) is published separately in the [`wacos-build-52` release](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-52), in two archive forms: `WacOS-Stable-build-52.zip` (the complete folder) and `WacOS-All-in-One-build-52.zip` (also includes a `Release/` folder with the installer, launcher, checksums and notes). It contains `WacOSShell`, `WacOSSetup`, fonts, sounds, icons and the launcher, and is governed by the upstream WacOS terms and third-party asset terms, **not by this repository's MIT license**.
+The complete package (WacOS build-52 plus the launcher carrying the official logo) is published as a single archive, [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-52/WacOS-build-52.zip), with no separate installer or launcher downloads. It contains `WacOSShell`, `WacOSSetup`, the launcher, fonts, sounds, icons, cursors, utility scripts and `README-FIRST.txt`, and is governed by the upstream WacOS terms, Apple component terms and third-party asset terms, **not by this repository's MIT license**.
 
 > Requirements: Windows 11 (required by WacOS itself). The launcher uses the built-in .NET Framework 4.x and needs no extra runtime. It is unsigned; SmartScreen may appear on first run.
 
@@ -99,7 +99,7 @@ Issues and pull requests are welcome. Please run `build.ps1` before submitting a
 
 ## License
 
-Code and original repository assets are released under the [MIT License](LICENSE). The WacOS name, official logo, the complete WacOS stable package and third-party assets belong to their respective owners; the `wacos-build-52` release is published under the upstream WacOS terms and third-party authorizations, not under this repository's MIT license.
+Code and original repository assets are released under the [MIT License](LICENSE). The WacOS name, the WacOS core, Apple kernel/components, the official logo, the complete WacOS stable package and third-party assets belong to their respective owners; the `wacos-build-52` release is published under the upstream WacOS terms, Apple component terms and third-party authorizations, not under this repository's MIT license.
 
 ---
 
