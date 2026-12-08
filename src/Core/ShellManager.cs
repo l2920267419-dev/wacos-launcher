@@ -24,11 +24,44 @@ namespace WacOSLauncher
             get { return Env.ProcName; }
         }
 
+        private static bool IsSameShell(Process process, string shellPath)
+        {
+            if (string.IsNullOrEmpty(shellPath))
+            {
+                return true;
+            }
+
+            try
+            {
+                string running = process.MainModule.FileName;
+                return string.Equals(
+                    Path.GetFullPath(running),
+                    Path.GetFullPath(shellPath),
+                    StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                // 权限不足时无法读取路径；保留进程，避免把正在运行的 Shell 误报为已停止。
+                return true;
+            }
+        }
+
         private static bool AnyRunning()
         {
+            string shellPath = Env.ResolveShell();
             Process[] list = Process.GetProcessesByName(ProcName);
-            bool any = list.Length > 0;
-            foreach (Process p in list) p.Dispose();
+            bool any = false;
+            foreach (Process p in list)
+            {
+                try
+                {
+                    if (IsSameShell(p, shellPath)) any = true;
+                }
+                finally
+                {
+                    p.Dispose();
+                }
+            }
             return any;
         }
 
@@ -46,8 +79,26 @@ namespace WacOSLauncher
             string path = Env.ResolveShell();
             bool installed = Env.IsInstalled || Env.TestTarget != null;
             string proc = ProcName;
+            Process[] all = null;
             Process[] list = null;
-            try { list = Process.GetProcessesByName(proc); } catch { }
+            try
+            {
+                all = Process.GetProcessesByName(proc);
+                if (all != null)
+                {
+                    List<Process> keep = new List<Process>(all.Length);
+                    foreach (Process p in all)
+                    {
+                        if (IsSameShell(p, path)) keep.Add(p);
+                        else
+                        {
+                            try { p.Dispose(); } catch { }
+                        }
+                    }
+                    list = keep.ToArray();
+                }
+            }
+            catch { }
             int count = list == null ? 0 : list.Length;
 
             int visibleMains = 0;
@@ -238,6 +289,85 @@ namespace WacOSLauncher
             }
         }
 
+        private static void EnsureLauncherDefaults(ShellInfo si)
+        {
+            try
+            {
+                string shellDir = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    "Shell");
+                Directory.CreateDirectory(shellDir);
+                string settings = Path.Combine(shellDir, "ajustes.txt");
+
+                if (!File.Exists(settings))
+                {
+                    File.WriteAllText(
+                        settings,
+                        "explorer=nao\r\nfinder_padrao=1\r\nidioma=zh\r\n",
+                        new UTF8Encoding(false));
+                }
+                else
+                {
+                    bool hasLanguage = false;
+                    foreach (string line in File.ReadAllLines(settings))
+                    {
+                        if (line.TrimStart().StartsWith("idioma=", StringComparison.OrdinalIgnoreCase))
+                        {
+                            hasLanguage = true;
+                            break;
+                        }
+                    }
+
+                    if (!hasLanguage)
+                    {
+                        string existing = File.ReadAllText(settings);
+                        string separator = existing.Length > 0 && !existing.EndsWith("\n") ? "\r\n" : "";
+                        File.AppendAllText(settings, separator + "idioma=zh\r\n", new UTF8Encoding(false));
+                    }
+                }
+            }
+            catch
+            {
+                // Settings are optional; never block starting the shell.
+            }
+
+            try
+            {
+                if (string.IsNullOrEmpty(si.ShellPath))
+                {
+                    return;
+                }
+
+                string root = Path.GetDirectoryName(Path.GetDirectoryName(si.ShellPath));
+                if (string.IsNullOrEmpty(root))
+                {
+                    return;
+                }
+
+                string guard = Path.Combine(root, "tools", "WacOSGuard.exe");
+                if (!File.Exists(guard))
+                {
+                    return;
+                }
+
+                if (Process.GetProcessesByName("WacOSGuard").Length > 0)
+                {
+                    return;
+                }
+
+                ProcessStartInfo guardStart = new ProcessStartInfo();
+                guardStart.FileName = guard;
+                guardStart.WorkingDirectory = Path.GetDirectoryName(guard);
+                guardStart.UseShellExecute = true;
+                guardStart.WindowStyle = ProcessWindowStyle.Hidden;
+                Process.Start(guardStart);
+            }
+            catch
+            {
+                // The shell still works without the optional guard.
+            }
+        }
+
         public static bool Start(out string error)
         {
             error = null;
@@ -247,7 +377,11 @@ namespace WacOSLauncher
                 error = Strings.T("msg.noShell");
                 return false;
             }
-            if (si.Running) return true;
+            if (si.Running)
+            {
+                EnsureLauncherDefaults(si);
+                return true;
+            }
 
             Mutex gate = null;
             bool held = false;
@@ -269,13 +403,19 @@ namespace WacOSLauncher
                 }
 
                 si = Scan();
-                if (si.Running) return true;
+                if (si.Running)
+                {
+                    EnsureLauncherDefaults(si);
+                    return true;
+                }
 
                 ProcessStartInfo psi = new ProcessStartInfo();
                 psi.FileName = si.ShellPath;
                 psi.WorkingDirectory = Path.GetDirectoryName(si.ShellPath);
                 psi.UseShellExecute = true;
                 psi.WindowStyle = ProcessWindowStyle.Normal;
+
+                EnsureLauncherDefaults(si);
                 Process.Start(psi);
 
                 DateTime deadline = DateTime.Now.AddSeconds(12);
@@ -405,7 +545,11 @@ namespace WacOSLauncher
             ShellInfo si = Scan();
             if (si.Mains <= 1)
             {
-                if (si.Running) return true;
+                if (si.Running)
+                {
+                    EnsureLauncherDefaults(si);
+                    return true;
+                }
                 return Start(out error);
             }
 

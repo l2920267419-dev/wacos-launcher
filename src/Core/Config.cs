@@ -21,7 +21,9 @@ namespace WacOSLauncher
         {
             AutoRestart = true;
             Dark = SystemPrefersDark();
-            Language = SystemLanguage();
+            // Simplified Chinese is the product default. An explicit lang= setting
+            // in the launcher config still wins, so English remains available.
+            Language = Lang.Zh;
 
             try
             {
