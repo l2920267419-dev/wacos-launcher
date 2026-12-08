@@ -37,32 +37,17 @@
 
 | 你的情况 | 建议下载 |
 |---|---|
-| 已经安装 WacOS | **v1.4.10 单文件启动器**，替换或放在任意目录即可 |
-| 第一次接触 WacOS | **build-63 完整包**，内含 WacOS、启动器和运行资源 |
-| 想自己编译或二次开发 | **v1.4.10 源码包**，只包含启动器源码 |
+| 已经安装 WacOS | 直接运行现有 `WacOSLauncher.exe`；需要整体升级时下载完整包 |
+| 第一次接触 WacOS | **build-63 完整包 EXE 或 ZIP**，内含 WacOS、启动器和运行资源 |
+| 想自己编译或二次开发 | 源码直接在本仓库；Release 不再单独发布源码包 |
 
 当前版本：
 
 - **启动器：v1.4.10 / 1.4.10.0**，新增自定义安装路径发现与 32/64 位构建兼容。
-- **完整包：build-63**，修复开机卡死并优化流畅度。上游原包内置 v1.4.9；本仓库另提供整合 v1.4.10 启动器的便携完整包。
+- **完整包：build-63 + v1.4.10 启动器**，修复开机卡死并优化流畅度；只发布自解压 EXE 和便携 ZIP 两种完整包。
 - **平台：启动器 Windows 10/11 x64；WacOS 本体 Windows 11 22H2 x64。**
 
 ## 下载
-
-### 仅启动器（已有 WacOS）
-
-适合已经安装 WacOS、只想更新外层启动器的用户。
-
-| 形式 | 文件 | 大小 | 内容 |
-|---|---|---:|---|
-| 单文件 | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 88 KB | 绿色版，下载后直接运行 |
-| 便携包 | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + 中文说明 + LICENSE |
-| 源码包 | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 170 KB | 完整源码、构建脚本、图标、文档与截图 |
-| 补丁 | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 51 KB | 相对 v1.4.9 的完整补丁 |
-| 发布合集 | [`WacOSLauncher-v1.4.10-all.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-all.zip) | 281 KB | 以上文件打包合集 |
-| 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | 全部发布资产的 SHA-256 |
-
-> v1.4.10 的启动器不要求放在 WacOS 根目录。它会依次查找 `WACOS_HOME`、卸载注册表 `InstallLocation`、启动器所在目录及上级目录、`%LOCALAPPDATA%\Programs\WacOS`。
 
 ### 完整 WacOS 包（全新安装）
 
@@ -70,8 +55,8 @@
 
 | 形式 | 文件 | 大小 | 内容 |
 |---|---|---:|---|
-| 自解压 EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10-full/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | 完整包自解压版；放到目标目录运行，自动解压到同目录 `WacOS` 并启动 |
-| 便携 ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10-full/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | 完整包 ZIP；1,249 个文件，解压到 `D:\WacOS` 后运行 `WacOSLauncher.exe` 或 `Start-WacOS.cmd` |
+| 自解压 EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | 完整包自解压版；放到目标目录运行，自动解压到同目录 `WacOS` 并启动 |
+| 便携 ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | 完整包 ZIP；1,249 个文件，解压到 `D:\WacOS` 后运行 `WacOSLauncher.exe` 或 `Start-WacOS.cmd` |
 
 > 完整包只提供以上两种格式：EXE 与 ZIP 都是完整包。EXE SHA-256：`0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`；ZIP SHA-256：`0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`。
 
@@ -130,27 +115,7 @@ EXE SHA-256 应为 `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d
 
 ## 快速开始
 
-### 方式 A：已有 WacOS，仅安装启动器
-
-1. 下载 `WacOSLauncher-v1.4.10.exe`，或解压 `WacOSLauncher-v1.4.10-portable.zip`。
-2. 把 `WacOSLauncher.exe` 放到 WacOS 根目录、`%LOCALAPPDATA%\Programs\WacOS`，或任意位置。
-3. 双击运行。关闭窗口只关闭启动器，WacOS 继续运行。
-
-如果启动器找不到 WacOS，可临时设置环境变量后启动：
-
-```bat
-set WACOS_HOME=D:\WacOS
-WacOSLauncher.exe
-```
-
-配置与日志：
-
-```text
-%LOCALAPPDATA%\WacOSLauncher\config.ini
-%LOCALAPPDATA%\WacOSLauncher\launcher.log
-```
-
-### 方式 B：全新安装完整包
+### 全新安装完整包
 
 1. 下载 `WacOS-build-63-v1.4.10-full.exe`（自解压）或 `WacOS-build-63-v1.4.10-full.zip`（便携 ZIP）。
 2. EXE 放到目标目录后双击，会自动在 EXE 同目录生成 `WacOS` 并启动；ZIP 解压到 `D:\WacOS`。
@@ -223,7 +188,7 @@ build.ps1
 
 - v1.4.10 已在 Windows 11 x64 上完成干净目录构建、`--status` 定位、`WACOS_HOME` 覆盖与无效值回退测试。
 - 启动器 GUI 可正常打开、`Responding=True`，关闭后无残留进程。
-- 源码包可重新构建；便携包解压后可直接运行；GitHub patch 可在 v1.4.9 干净 clone 上应用并构建。
+- 完整包 EXE 和 ZIP 均可解压出 1,249 个文件；启动器能正常拉起 WacOS，`--status` / `--stop` 正常。
 - v1.4.9 已完成单实例、主题切换、中英文切换、历史日志回放、正常退出与卡死强制结束回归。
 - 详细记录见 [docs/verification.md](docs/verification.md)。
 

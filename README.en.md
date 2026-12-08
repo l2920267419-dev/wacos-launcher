@@ -38,31 +38,16 @@
 | Your situation | Recommended download |
 |---|---|
 | WacOS is already installed | **v1.4.10 single-file launcher**; place it anywhere |
-| First time with WacOS | **build-63 complete package** with WacOS, launcher and runtime assets |
+| First time with WacOS | **build-63 complete package EXE or ZIP** with WacOS, launcher and runtime assets |
 | Want to build or modify it | **v1.4.10 source package**, launcher source only |
 
 Current versions:
 
 - **Launcher: v1.4.10 / 1.4.10.0** with custom-install discovery and 32/64-bit build-host compatibility.
-- **Complete package: build-63**, with boot-hang fixes and smoothness improvements. The upstream archive still bundles v1.4.9; this repository also provides a portable complete package with the v1.4.10 launcher.
+- **Complete package: build-63 + v1.4.10 launcher**, with boot-hang fixes and smoothness improvements; only self-extracting EXE and portable ZIP are published.
 - **Platform: launcher Windows 10/11 x64; WacOS core Windows 11 22H2 x64.**
 
 ## Download
-
-### Launcher only (WacOS already installed)
-
-For users who already have WacOS and only want to update the GUI shell.
-
-| Format | File | Size | Contents |
-|---|---|---:|---|
-| Portable EXE | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 88 KB | Single file, run directly |
-| Portable ZIP | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + Chinese guide + LICENSE |
-| Source ZIP | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 170 KB | Full source, build script, icon, docs and screenshots |
-| Patch | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 51 KB | Complete patch against v1.4.9 |
-| Release bundle | [`WacOSLauncher-v1.4.10-all.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-all.zip) | 281 KB | All files above in one archive |
-| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | SHA-256 for all release assets |
-
-> The v1.4.10 launcher does not need to live in the WacOS root. It checks `WACOS_HOME`, the uninstall registry `InstallLocation`, the launcher's own/parent folders, and `%LOCALAPPDATA%\Programs\WacOS`.
 
 ### Complete WacOS package (fresh install)
 
@@ -70,8 +55,8 @@ For first-time WacOS users. The complete package is available in two forms: a **
 
 | Format | File | Size | Contents |
 |---|---|---:|---|
-| Self-extracting EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10-full/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | Complete package; run in the target folder, extracts `WacOS` beside the EXE and launches it |
-| Portable ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10-full/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | Complete package; 1,249 files; extract to `D:\WacOS` and run `WacOSLauncher.exe` or `Start-WacOS.cmd` |
+| Self-extracting EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | Complete package; run in the target folder, extracts `WacOS` beside the EXE and launches it |
+| Portable ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | Complete package; 1,249 files; extract to `D:\WacOS` and run `WacOSLauncher.exe` or `Start-WacOS.cmd` |
 
 > The complete package is provided only as EXE and ZIP. EXE SHA-256: `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`; ZIP SHA-256: `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`.
 
@@ -130,27 +115,7 @@ The launcher is unsigned, so SmartScreen may appear on first run. If the file ca
 
 ## Quick start
 
-### Option A: WacOS already installed, launcher only
-
-1. Download `WacOSLauncher-v1.4.10.exe`, or extract `WacOSLauncher-v1.4.10-portable.zip`.
-2. Place `WacOSLauncher.exe` in the WacOS root, `%LOCALAPPDATA%\Programs\WacOS`, or anywhere else.
-3. Double-click it. Closing the launcher does not close WacOS.
-
-If the launcher cannot find WacOS, set the environment variable before launching:
-
-```bat
-set WACOS_HOME=D:\WacOS
-WacOSLauncher.exe
-```
-
-Configuration and log:
-
-```text
-%LOCALAPPDATA%\WacOSLauncher\config.ini
-%LOCALAPPDATA%\WacOSLauncher\launcher.log
-```
-
-### Option B: fresh install with the complete package
+### Fresh install with the complete package
 
 1. Download `WacOS-build-63-v1.4.10-full.exe` (self-extracting) or `WacOS-build-63-v1.4.10-full.zip` (portable ZIP).
 2. For the EXE, place it in the target folder and run it; it extracts `WacOS` beside the EXE and launches it. For the ZIP, extract to `D:\WacOS`.
