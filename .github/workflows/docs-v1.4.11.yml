@@ -23,12 +23,16 @@ jobs:
           sed -i 's#0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4#d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0#g' README.md
           sed -i 's#0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af#3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1#g' README.md
           sed -i 's#83\.28 MiB#83.52 MiB#g; s#83\.27 MiB#83.50 MiB#g' README.md
+          sed -i 's#新增自定义安装路径发现与 32/64 位构建兼容#修复灵动岛点击穿透、默认简体中文并自动启动守护#g' README.md
+          sed -i 's#修复开机卡死并优化流畅度#修复灵动岛点击穿透并默认简体中文#g' README.md
+          sed -i 's#便携完整包已替换为 v1\.4\.10#便携完整包已替换为 v1.4.11#g' README.md
+          sed -i 's#v1\.4\.10 已在 Windows 11#v1.4.11 已在 Windows 11#g' README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           if git diff --cached --quiet; then
             echo "No README changes"
           else
-            git commit -m "docs: update README download links to v1.4.11"
+            git commit -m "docs: update README v1.4.11 wording"
             git push
           fi
