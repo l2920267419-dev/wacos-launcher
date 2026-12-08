@@ -11,7 +11,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,13 +27,28 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Download and verify full packages
+      - name: Download full packages
         if: steps.check.outputs.exists != 'true'
         shell: bash
         run: |
           set -euo pipefail
-          curl -L --fail --retry 4 --retry-delay 5 -o WacOS-build-63-v1.4.11-full.exe "https://aka.doubaocdn.com/s/BHptihMxbf"
-          curl -L --fail --retry 4 --retry-delay 5 -o WacOS-build-63-v1.4.11-full.zip "https://aka.doubaocdn.com/s/Wfe0B5MQh2"
+          COOKIE="$RUNNER_TEMP/filebin-cookies.txt"
+          # Filebin first returns a one-time warning page. Fetch it once to set
+          # the acknowledgement cookie, then download the real bytes.
+          curl -sS -L -c "$COOKIE" -b "$COOKIE" --max-time 20 -o /dev/null \
+            "https://filebin.net/wacos474839/WacOS-build-63-v1.4.11-full.exe.bin" || true
+          curl -sS -L -c "$COOKIE" -b "$COOKIE" --max-time 20 -o /dev/null \
+            "https://filebin.net/wacos474839/WacOS-build-63-v1.4.11-full.zip" || true
+
+          curl -fL --retry 3 --retry-delay 5 --max-time 900 \
+            -c "$COOKIE" -b "$COOKIE" \
+            -o WacOS-build-63-v1.4.11-full.exe \
+            "https://filebin.net/wacos474839/WacOS-build-63-v1.4.11-full.exe.bin"
+          curl -fL --retry 3 --retry-delay 5 --max-time 900 \
+            -c "$COOKIE" -b "$COOKIE" \
+            -o WacOS-build-63-v1.4.11-full.zip \
+            "https://filebin.net/wacos474839/WacOS-build-63-v1.4.11-full.zip"
+
           echo "d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0  WacOS-build-63-v1.4.11-full.exe" | sha256sum -c -
           echo "3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1  WacOS-build-63-v1.4.11-full.zip" | sha256sum -c -
 
