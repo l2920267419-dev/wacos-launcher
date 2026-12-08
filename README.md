@@ -23,9 +23,9 @@
 </div>
 
 > [!IMPORTANT]
-> 这是**非官方二创 / 衍生项目**，不是 Apple 或 WacOS 官方产品。项目使用 renzyxx 的 WacOS 及 Apple 内核/组件，在此之上新增可视化图形界面，属于 **GUI 套壳**。启动器代码采用 MIT；WacOS 本体、Apple 组件及第三方素材遵循各自许可。仓库源码只包含启动器；完整包按上游许可单独发布，**不适用本仓库的 MIT License**。
+> 这是**非官方二创 / 衍生项目**，不是 Apple 或 WacOS 官方产品。项目使用 renzyxreal 的 WacOS 及 Apple 内核/组件，在此之上新增可视化图形界面，属于 **GUI 套壳**。启动器代码采用 MIT；WacOS 本体、Apple 组件及第三方素材遵循各自许可。仓库源码只包含启动器；完整包按上游许可单独发布，**不适用本仓库的 MIT License**。
 >
-> 上游基线为 [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52；当前完整包已更新到 build-63。
+> 上游基线为 [renzyxreal/WacOS](https://github.com/renzyxreal/WacOS) build-52；当前完整包已更新到 build-63。
 
 <p align="center">
   <img src="docs/screenshots/public-dark.png" width="760" alt="WacOS Launcher 深色中文界面">

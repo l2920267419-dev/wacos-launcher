@@ -23,9 +23,9 @@
 </div>
 
 > [!IMPORTANT]
-> This is an **unofficial WacOS derivative / fan project**, not an Apple or WacOS official product. It uses renzyxx's WacOS and Apple kernel/components, then adds a visual graphical interface — a **GUI shell**. The launcher is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The source repository contains only the launcher; the complete package is published separately and is **not** covered by this repository's MIT license.
+> This is an **unofficial WacOS derivative / fan project**, not an Apple or WacOS official product. It uses renzyxreal's WacOS and Apple kernel/components, then adds a visual graphical interface — a **GUI shell**. The launcher is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The source repository contains only the launcher; the complete package is published separately and is **not** covered by this repository's MIT license.
 >
-> Upstream baseline: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52; the current complete package has been updated to build-63.
+> Upstream baseline: [renzyxreal/WacOS](https://github.com/renzyxreal/WacOS) build-52; the current complete package has been updated to build-63.
 
 <p align="center">
   <img src="docs/screenshots/public-en.png" width="760" alt="WacOS Launcher dark English UI">
