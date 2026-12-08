@@ -57,8 +57,8 @@
 |---|---|---:|---|
 | 单文件 | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 88 KB | 绿色版，下载后直接运行 |
 | 便携包 | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + 中文说明 + LICENSE |
-| 源码包 | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 168 KB | 完整源码、构建脚本、图标、文档与截图 |
-| 补丁 | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 25 KB | 相对 v1.4.9 的完整补丁 |
+| 源码包 | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 170 KB | 完整源码、构建脚本、图标、文档与截图 |
+| 补丁 | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 51 KB | 相对 v1.4.9 的完整补丁 |
 | 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | 全部发布资产的 SHA-256 |
 
 > v1.4.10 的启动器不要求放在 WacOS 根目录。它会依次查找 `WACOS_HOME`、卸载注册表 `InstallLocation`、启动器所在目录及上级目录、`%LOCALAPPDATA%\Programs\WacOS`。

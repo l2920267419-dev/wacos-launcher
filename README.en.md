@@ -57,8 +57,8 @@ For users who already have WacOS and only want to update the GUI shell.
 |---|---|---:|---|
 | Portable EXE | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 88 KB | Single file, run directly |
 | Portable ZIP | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + Chinese guide + LICENSE |
-| Source ZIP | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 168 KB | Full source, build script, icon, docs and screenshots |
-| Patch | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 25 KB | Complete patch against v1.4.9 |
+| Source ZIP | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 170 KB | Full source, build script, icon, docs and screenshots |
+| Patch | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 51 KB | Complete patch against v1.4.9 |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | SHA-256 for all release assets |
 
 > The v1.4.10 launcher does not need to live in the WacOS root. It checks `WACOS_HOME`, the uninstall registry `InstallLocation`, the launcher's own/parent folders, and `%LOCALAPPDATA%\Programs\WacOS`.
