@@ -66,16 +66,16 @@
 
 ### 完整 WacOS 包（全新安装）
 
-适合第一次安装 WacOS 的用户。上游原始包包含 WacOS、`WacOSSetup`、官方 logo 启动器、字体、音效、图标、光标和工具脚本；本仓库便携完整包为 build-63 运行目录 + v1.4.10 启动器，保留音效、图标、光标和工具，解压即可运行。
+适合第一次安装 WacOS 的用户。完整包提供 **自解压 EXE** 和 **便携 ZIP** 两种形式，均包含 build-63 运行目录、WacOS Launcher v1.4.10、`WacOSSetup`、音效、图标、光标和工具脚本。
 
-| 文件 | 大小 | 内含版本 | 内容 |
-|---|---:|---|---|
-| [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.zip) | 83.3 MiB | **build-63 + v1.4.10** | 1,249 个文件；完整运行目录 + v1.4.10 启动器；便携启动脚本；推荐解压到 `D:\WacOS` |
-| [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-63/WacOS-build-52.zip) | 185.3 MiB | **build-63** | 1,285 个条目；根目录 `WacOS`；内置 v1.4.9 启动器 |
+| 形式 | 文件 | 大小 | 内容 |
+|---|---|---:|---|
+| 自解压 EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10-full/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | 完整包自解压版；放到目标目录运行，自动解压到同目录 `WacOS` 并启动 |
+| 便携 ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10-full/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | 完整包 ZIP；1,249 个文件，解压到 `D:\WacOS` 后运行 `WacOSLauncher.exe` 或 `Start-WacOS.cmd` |
 
-> 文件名沿用 `WacOS-build-52.zip` 是历史原因，实际内含 **build-63**（见 `WacOS/bin/versao.txt`），比旧 build-52 包新。SHA-256：`f1e1b69fdccadbe79f0cec105787a430c477a48b48f4c295daa93b02429d03e8`。发布页：[`wacos-build-63`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-63)。
+> 完整包只提供以上两种格式：EXE 与 ZIP 都是完整包。EXE SHA-256：`0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`；ZIP SHA-256：`0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`。
 
-> 便携完整包 `WacOS-build-63-v1.4.10-full.zip` 的 SHA-256：`0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`。它由当前可运行的 build-63 运行目录制作，启动器已替换为 v1.4.10；解压后可直接运行 `Start-WacOS.cmd` 或 `WacOSLauncher.exe`。
+> 上游原始包 `WacOS-build-52.zip`（实际 build-63，185.3 MiB，内置 v1.4.9）仍保留在 [`wacos-build-63`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-63) Release，可按需取用。
 
 完整包遵循 WacOS 上游许可、Apple 组件条款及第三方素材条款，**不适用本仓库的 MIT License**。启动器代码单独以 MIT 发布。
 
@@ -84,12 +84,11 @@
 Windows PowerShell：
 
 ```powershell
-Get-FileHash .\WacOSLauncher-v1.4.10.exe -Algorithm SHA256
+Get-FileHash .\WacOS-build-63-v1.4.10-full.exe -Algorithm SHA256
 Get-FileHash .\WacOS-build-63-v1.4.10-full.zip -Algorithm SHA256
-Get-FileHash .\WacOS-build-52.zip -Algorithm SHA256
 ```
 
-便携完整包的 SHA-256 应为 `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`；上游 `WacOS-build-52.zip` 应为 `f1e1b69fdccadbe79f0cec105787a430c477a48b48f4c295daa93b02429d03e8`。启动器资产的校验值见 `SHA256SUMS.txt`。
+EXE SHA-256 应为 `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`；ZIP SHA-256 应为 `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`。
 
 ## 兼容范围
 
@@ -153,9 +152,9 @@ WacOSLauncher.exe
 
 ### 方式 B：全新安装完整包
 
-1. 下载 `WacOS-build-63-v1.4.10-full.zip`（推荐，已整合 v1.4.10 启动器），或下载上游原始包 `WacOS-build-52.zip`（实际为 build-63）。
-2. 解压到任意目录；便携完整包建议保持 `WacOS` 文件夹结构，放到 `D:\WacOS`。
-3. 进入 `WacOS`，运行 `WacOSLauncher.exe` 或 `Start-WacOS.cmd`；需要安装/修复时再运行 `WacOSSetup.exe`。
+1. 下载 `WacOS-build-63-v1.4.10-full.exe`（自解压）或 `WacOS-build-63-v1.4.10-full.zip`（便携 ZIP）。
+2. EXE 放到目标目录后双击，会自动在 EXE 同目录生成 `WacOS` 并启动；ZIP 解压到 `D:\WacOS`。
+3. 之后可运行 `WacOSLauncher.exe`，或直接运行 `Start-WacOS.cmd`。
 4. 首次启动若出现 SmartScreen，选择“更多信息 → 仍要运行”。
 
 上游原始包内置 v1.4.9 启动器；便携完整包已替换为 v1.4.10，无需再单独覆盖。
