@@ -66,7 +66,7 @@ For users who already have WacOS and only want to update the GUI shell.
 
 ### Complete WacOS package (fresh install)
 
-For first-time WacOS users. The complete package is a single archive containing WacOS, `WacOSSetup`, the official-logo launcher, fonts, sounds, icons, cursors and utility scripts.
+For first-time WacOS users. The upstream archive contains WacOS, `WacOSSetup`, the official-logo launcher, fonts, sounds, icons, cursors and utility scripts; this repository's portable complete package is the build-63 runtime plus the v1.4.10 launcher, keeping sounds, icons, cursors and tools, ready to run after extraction.
 
 | File | Size | Core version | Contents |
 |---|---:|---|---|
