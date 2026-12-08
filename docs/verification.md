@@ -49,6 +49,7 @@
 
 ## 发布检查
 
-- 源码 zip 与便携包 zip 均已解压复核，文件清单与 README 一致。
-- EXE、zip 和 `SHA256SUMS.txt` 的哈希一致。
-- Release 资产不包含官方 WacOS logo 或 WacOS 二进制。
+- 完整包 EXE 与 ZIP 均已解压复核；两者均为 1,249 文件，文件清单与 README 一致。
+- 两个完整包的 SHA-256 与 Release 页一致。
+- 启动器源码、构建脚本和文档保留在仓库，不单独作为 Release 资产发布。
+- 完整包按上游 WacOS 条款分发；启动器代码仍为 MIT。
