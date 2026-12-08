@@ -37,28 +37,28 @@
 
 | Your situation | Recommended download |
 |---|---|
-| WacOS is already installed | **v1.4.10 single-file launcher**; place it anywhere |
+| WacOS is already installed | **v1.4.11 complete package**; place it anywhere |
 | First time with WacOS | **build-63 complete package EXE or ZIP** with WacOS, launcher and runtime assets |
-| Want to build or modify it | **v1.4.10 source package**, launcher source only |
+| Want to build or modify it | **current source repository**, launcher source only |
 
 Current versions:
 
-- **Launcher: v1.4.10 / 1.4.10.0** with custom-install discovery and 32/64-bit build-host compatibility.
-- **Complete package: build-63 + v1.4.10 launcher**, with boot-hang fixes and smoothness improvements; only self-extracting EXE and portable ZIP are published.
+- **Launcher: v1.4.11 / 1.4.11.0** with dynamic-island click-through, Simplified Chinese defaults and guard auto-start.
+- **Complete package: build-63 + v1.4.11 launcher**, with dynamic-island click-through and Chinese-default fixes; only self-extracting EXE and portable ZIP are published.
 - **Platform: launcher Windows 10/11 x64; WacOS core Windows 11 22H2 x64.**
 
 ## Download
 
 ### Complete WacOS package (fresh install)
 
-For first-time WacOS users. The complete package is available in two forms: a **self-extracting EXE** and a **portable ZIP**, both containing the build-63 runtime, WacOS Launcher v1.4.10, `WacOSSetup`, sounds, icons, cursors and utility scripts.
+For first-time WacOS users. The complete package is available in two forms: a **self-extracting EXE** and a **portable ZIP**, both containing the build-63 runtime, WacOS Launcher v1.4.11, `WacOSSetup`, sounds, icons, cursors and utility scripts.
 
 | Format | File | Size | Contents |
 |---|---|---:|---|
-| Self-extracting EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | Complete package; run in the target folder, extracts `WacOS` beside the EXE and launches it |
-| Portable ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | Complete package; 1,249 files; extract to `D:\WacOS` and run `WacOSLauncher.exe` or `Start-WacOS.cmd` |
+| Self-extracting EXE | [`WacOS-build-63-v1.4.11-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.11/WacOS-build-63-v1.4.11-full.exe) | 83.52 MiB | Complete package; run in the target folder, extracts `WacOS` beside the EXE and launches it |
+| Portable ZIP | [`WacOS-build-63-v1.4.11-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.11/WacOS-build-63-v1.4.11-full.zip) | 83.50 MiB | Complete package; 1,249 files; extract to `D:\WacOS` and run `WacOSLauncher.exe` or `Start-WacOS.cmd` |
 
-> The complete package is provided only as EXE and ZIP. EXE SHA-256: `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`; ZIP SHA-256: `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`.
+> The complete package is provided only as EXE and ZIP. EXE SHA-256: `d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0`; ZIP SHA-256: `3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1`.
 
 > The upstream original `WacOS-build-52.zip` (actually build-63, 185.3 MiB, bundled v1.4.9) remains available in the [`wacos-build-63`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-63) release.
 
@@ -69,11 +69,11 @@ The complete package follows the upstream WacOS terms, Apple component terms and
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\WacOS-build-63-v1.4.10-full.exe -Algorithm SHA256
-Get-FileHash .\WacOS-build-63-v1.4.10-full.zip -Algorithm SHA256
+Get-FileHash .\WacOS-build-63-v1.4.11-full.exe -Algorithm SHA256
+Get-FileHash .\WacOS-build-63-v1.4.11-full.zip -Algorithm SHA256
 ```
 
-EXE SHA-256 should be `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`; ZIP SHA-256 should be `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`.
+EXE SHA-256 should be `d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0`; ZIP SHA-256 should be `3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1`.
 
 ## Compatibility
 
@@ -117,7 +117,7 @@ The launcher is unsigned, so SmartScreen may appear on first run. If the file ca
 
 ### Fresh install with the complete package
 
-1. Download `WacOS-build-63-v1.4.10-full.exe` (self-extracting) or `WacOS-build-63-v1.4.10-full.zip` (portable ZIP).
+1. Download `WacOS-build-63-v1.4.11-full.exe` (self-extracting) or `WacOS-build-63-v1.4.11-full.zip` (portable ZIP).
 2. For the EXE, place it in the target folder and run it; it extracts `WacOS` beside the EXE and launches it. For the ZIP, extract to `D:\WacOS`.
 3. Afterwards run `WacOSLauncher.exe` or `Start-WacOS.cmd`.
 4. If SmartScreen appears, choose "More info → Run anyway".
