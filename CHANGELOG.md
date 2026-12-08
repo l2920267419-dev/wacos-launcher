@@ -6,6 +6,7 @@
 - `build.ps1` 不再写死 `C:\Windows\Microsoft.NET\Framework64`：优先 `Framework64`，缺少时回退 `Framework`，支持 32 位/64 位构建机；源码改为 UTF-8 BOM，Windows PowerShell 5.1 也能解析。
 - 明确兼容范围：启动器 Windows 10/11 x64；WacOS 本体仍要求 Windows 11 22H2 x64；不支持 32 位 Windows、macOS、Linux。
 - 版本更新为 1.4.10.0，重新构建并验证 `--status` 能从启动器所在目录之外定位 WacOS。
+- 发布 v1.4.10 Release：单文件、便携包、源码包、GitHub patch 与 SHA256 校验。
 
 ## v1.4.9
 

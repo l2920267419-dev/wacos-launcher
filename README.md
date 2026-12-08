@@ -35,7 +35,7 @@
 - **上游内核**：[renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52、`WacOSShell` 及 Apple 内核/组件。
 - **本项目新增**：可视化界面、启动器、进程状态、双语日志、深浅主题、单实例和命令行。
 - **不替代内核**：项目不重写 WacOS 内核，也不修改 `WacOSShell`；只在外层提供图形化操作与调度。
-- **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.9` 单文件启动器供已经安装 WacOS 的环境单独使用。当前源码为 `v1.4.10` 兼容性更新，Release 资产仍以 `v1.4.9` 为准。
+- **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.10` 单文件启动器供已经安装 WacOS 的环境单独使用。当前源码与 Release 资产均为 `v1.4.10` 兼容性更新。
 
 ## 兼容范围
 
@@ -62,10 +62,10 @@
 
 | 形式 | 文件 | 内容 |
 |---|---|---|
-| 单文件 | [`WacOSLauncher-v1.4.9.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9.exe) | 绿色版，下载后直接运行 |
-| 便携包 | [`WacOSLauncher-v1.4.9-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-portable.zip) | EXE + 中文说明 + LICENSE |
-| 源码包 | [`WacOSLauncher-v1.4.9-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-source.zip) | 完整源码、构建脚本、图标、文档与截图 |
-| 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/SHA256SUMS.txt) | 上述三个启动器资产的 SHA-256 |
+| 单文件 | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 绿色版，下载后直接运行 |
+| 便携包 | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | EXE + 中文说明 + LICENSE |
+| 源码包 | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 完整源码、构建脚本、图标、文档与截图 |
+| 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 上述三个启动器资产的 SHA-256 |
 
 前往 [启动器最新 Release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) 获取启动器资产。
 
@@ -101,7 +101,7 @@
 
 ### 方式 B：已有 WacOS，仅安装启动器
 
-1. 下载 `WacOSLauncher-v1.4.9.exe`，或解压 `WacOSLauncher-v1.4.9-portable.zip`；也可以从源码构建 `v1.4.10`。
+1. 下载 `WacOSLauncher-v1.4.10.exe`，或解压 `WacOSLauncher-v1.4.10-portable.zip`；也可以从源码构建 `v1.4.10`。
 2. 把 `WacOSLauncher.exe` 放到 WacOS 解压目录根部、安装后的 `%LOCALAPPDATA%\Programs\WacOS`，或任意位置；启动器会通过注册表 / `WACOS_HOME` / 相对目录定位 WacOSShell。
 3. 双击运行。关闭窗口只关闭启动器，WacOS 继续运行。
 

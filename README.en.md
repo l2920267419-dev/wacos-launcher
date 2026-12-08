@@ -34,7 +34,7 @@
 - **Upstream core**: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52, `WacOSShell` and Apple kernel/components.
 - **Added here**: graphical interface, launcher, process status, bilingual logs, light/dark themes, single-instance behavior and a CLI.
 - **No kernel replacement**: the project does not rewrite the WacOS core or modify `WacOSShell`; it only provides a GUI and orchestration layer.
-- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.9` single-file launcher is for machines that already have WacOS. The current source is the `v1.4.10` portability update; release assets remain at `v1.4.9`.
+- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.10` single-file launcher is for machines that already have WacOS. The current source and release assets are both the `v1.4.10` portability update.
 
 ## Compatibility
 
@@ -61,10 +61,10 @@ The launcher itself is a single-file GUI shell. If WacOS is already installed, d
 
 | Format | File | Contents |
 |---|---|---|
-| Portable EXE | [`WacOSLauncher-v1.4.9.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9.exe) | Single file, run directly |
-| Portable ZIP | [`WacOSLauncher-v1.4.9-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-portable.zip) | EXE + Chinese guide + LICENSE |
-| Source ZIP | [`WacOSLauncher-v1.4.9-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/WacOSLauncher-v1.4.9-source.zip) | Full source, build script, icon, docs and screenshots |
-| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.9/SHA256SUMS.txt) | SHA-256 for all three launcher assets above |
+| Portable EXE | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | Single file, run directly |
+| Portable ZIP | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | EXE + Chinese guide + LICENSE |
+| Source ZIP | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | Full source, build script, icon, docs and screenshots |
+| Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | SHA-256 for all three launcher assets above |
 
 See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for launcher assets.
 
@@ -100,7 +100,7 @@ See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launc
 
 ### Option B: WacOS already installed, launcher only
 
-1. Download `WacOSLauncher-v1.4.9.exe`, or extract `WacOSLauncher-v1.4.9-portable.zip`; you can also build `v1.4.10` from source.
+1. Download `WacOSLauncher-v1.4.10.exe`, or extract `WacOSLauncher-v1.4.10-portable.zip`; you can also build `v1.4.10` from source.
 2. Place `WacOSLauncher.exe` in the WacOS root, in `%LOCALAPPDATA%\Programs\WacOS`, or anywhere else; it locates `WacOSShell` through the registry, `WACOS_HOME` or relative folders.
 3. Double-click it. Closing the launcher does not close WacOS.
 
