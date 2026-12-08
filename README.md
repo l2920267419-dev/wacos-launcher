@@ -43,22 +43,22 @@
 
 当前版本：
 
-- **启动器：v1.4.10 / 1.4.10.0**，新增自定义安装路径发现与 32/64 位构建兼容。
-- **完整包：build-63 + v1.4.10 启动器**，修复开机卡死并优化流畅度；只发布自解压 EXE 和便携 ZIP 两种完整包。
+- **启动器：v1.4.11 / 1.4.11.0**，新增自定义安装路径发现与 32/64 位构建兼容。
+- **完整包：build-63 + v1.4.11 启动器**，修复开机卡死并优化流畅度；只发布自解压 EXE 和便携 ZIP 两种完整包。
 - **平台：启动器 Windows 10/11 x64；WacOS 本体 Windows 11 22H2 x64。**
 
 ## 下载
 
 ### 完整 WacOS 包（全新安装）
 
-适合第一次安装 WacOS 的用户。完整包提供 **自解压 EXE** 和 **便携 ZIP** 两种形式，均包含 build-63 运行目录、WacOS Launcher v1.4.10、`WacOSSetup`、音效、图标、光标和工具脚本。
+适合第一次安装 WacOS 的用户。完整包提供 **自解压 EXE** 和 **便携 ZIP** 两种形式，均包含 build-63 运行目录、WacOS Launcher v1.4.11、`WacOSSetup`、音效、图标、光标和工具脚本。
 
 | 形式 | 文件 | 大小 | 内容 |
 |---|---|---:|---|
-| 自解压 EXE | [`WacOS-build-63-v1.4.10-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.exe) | 83.28 MiB | 完整包自解压版；放到目标目录运行，自动解压到同目录 `WacOS` 并启动 |
-| 便携 ZIP | [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.zip) | 83.27 MiB | 完整包 ZIP；1,249 个文件，解压到 `D:\WacOS` 后运行 `WacOSLauncher.exe` 或 `Start-WacOS.cmd` |
+| 自解压 EXE | [`WacOS-build-63-v1.4.11-full.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.11/WacOS-build-63-v1.4.11-full.exe) | 83.52 MiB | 完整包自解压版；放到目标目录运行，自动解压到同目录 `WacOS` 并启动 |
+| 便携 ZIP | [`WacOS-build-63-v1.4.11-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.11/WacOS-build-63-v1.4.11-full.zip) | 83.50 MiB | 完整包 ZIP；1,249 个文件，解压到 `D:\WacOS` 后运行 `WacOSLauncher.exe` 或 `Start-WacOS.cmd` |
 
-> 完整包只提供以上两种格式：EXE 与 ZIP 都是完整包。EXE SHA-256：`0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`；ZIP SHA-256：`0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`。
+> 完整包只提供以上两种格式：EXE 与 ZIP 都是完整包。EXE SHA-256：`d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0`；ZIP SHA-256：`3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1`。
 
 > 上游原始包 `WacOS-build-52.zip`（实际 build-63，185.3 MiB，内置 v1.4.9）仍保留在 [`wacos-build-63`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-63) Release，可按需取用。
 
@@ -69,11 +69,11 @@
 Windows PowerShell：
 
 ```powershell
-Get-FileHash .\WacOS-build-63-v1.4.10-full.exe -Algorithm SHA256
-Get-FileHash .\WacOS-build-63-v1.4.10-full.zip -Algorithm SHA256
+Get-FileHash .\WacOS-build-63-v1.4.11-full.exe -Algorithm SHA256
+Get-FileHash .\WacOS-build-63-v1.4.11-full.zip -Algorithm SHA256
 ```
 
-EXE SHA-256 应为 `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4`；ZIP SHA-256 应为 `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`。
+EXE SHA-256 应为 `d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0`；ZIP SHA-256 应为 `3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1`。
 
 ## 兼容范围
 
@@ -117,7 +117,7 @@ EXE SHA-256 应为 `0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d
 
 ### 全新安装完整包
 
-1. 下载 `WacOS-build-63-v1.4.10-full.exe`（自解压）或 `WacOS-build-63-v1.4.10-full.zip`（便携 ZIP）。
+1. 下载 `WacOS-build-63-v1.4.11-full.exe`（自解压）或 `WacOS-build-63-v1.4.11-full.zip`（便携 ZIP）。
 2. EXE 放到目标目录后双击，会自动在 EXE 同目录生成 `WacOS` 并启动；ZIP 解压到 `D:\WacOS`。
 3. 之后可运行 `WacOSLauncher.exe`，或直接运行 `Start-WacOS.cmd`。
 4. 首次启动若出现 SmartScreen，选择“更多信息 → 仍要运行”。
