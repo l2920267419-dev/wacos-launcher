@@ -44,7 +44,7 @@
 Current versions:
 
 - **Launcher: v1.4.10 / 1.4.10.0** with custom-install discovery and 32/64-bit build-host compatibility.
-- **Complete package: build-63**, with boot-hang fixes and smoothness improvements; its bundled launcher is still v1.4.9, and the v1.4.10 launcher can be downloaded separately.
+- **Complete package: build-63**, with boot-hang fixes and smoothness improvements. The upstream archive still bundles v1.4.9; this repository also provides a portable complete package with the v1.4.10 launcher.
 - **Platform: launcher Windows 10/11 x64; WacOS core Windows 11 22H2 x64.**
 
 ## Download
@@ -59,6 +59,7 @@ For users who already have WacOS and only want to update the GUI shell.
 | Portable ZIP | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + Chinese guide + LICENSE |
 | Source ZIP | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 170 KB | Full source, build script, icon, docs and screenshots |
 | Patch | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 51 KB | Complete patch against v1.4.9 |
+| Release bundle | [`WacOSLauncher-v1.4.10-all.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-all.zip) | 281 KB | All files above in one archive |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | SHA-256 for all release assets |
 
 > The v1.4.10 launcher does not need to live in the WacOS root. It checks `WACOS_HOME`, the uninstall registry `InstallLocation`, the launcher's own/parent folders, and `%LOCALAPPDATA%\Programs\WacOS`.
@@ -69,9 +70,12 @@ For first-time WacOS users. The complete package is a single archive containing 
 
 | File | Size | Core version | Contents |
 |---|---:|---|---|
+| [`WacOS-build-63-v1.4.10-full.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOS-build-63-v1.4.10-full.zip) | 83.3 MiB | **build-63 + v1.4.10** | 1,249 files; complete runtime + v1.4.10 launcher; portable start script; extract to `D:\WacOS` |
 | [`WacOS-build-52.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/wacos-build-63/WacOS-build-52.zip) | 185.3 MiB | **build-63** | 1,285 entries; root `WacOS`; bundled v1.4.9 launcher |
 
 > The archive name still says `WacOS-build-52.zip` for historical reasons; it actually contains **build-63** (see `WacOS/bin/versao.txt`). SHA-256: `f1e1b69fdccadbe79f0cec105787a430c477a48b48f4c295daa93b02429d03e8`. Release: [`wacos-build-63`](https://github.com/l2920267419-dev/wacos-launcher/releases/tag/wacos-build-63).
+
+> Portable complete package `WacOS-build-63-v1.4.10-full.zip` SHA-256: `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`. It is built from the current working build-63 runtime and bundles the v1.4.10 launcher; after extraction run `Start-WacOS.cmd` or `WacOSLauncher.exe`.
 
 The complete package follows the upstream WacOS terms, Apple component terms and third-party asset terms; it is **not** covered by this repository's MIT license. The launcher code is MIT-licensed separately.
 
@@ -81,10 +85,11 @@ Windows PowerShell:
 
 ```powershell
 Get-FileHash .\WacOSLauncher-v1.4.10.exe -Algorithm SHA256
+Get-FileHash .\WacOS-build-63-v1.4.10-full.zip -Algorithm SHA256
 Get-FileHash .\WacOS-build-52.zip -Algorithm SHA256
 ```
 
-The complete package SHA-256 should be `f1e1b69fdccadbe79f0cec105787a430c477a48b48f4c295daa93b02429d03e8`. Launcher hashes are listed in `SHA256SUMS.txt`.
+The portable complete package SHA-256 should be `0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af`; the upstream `WacOS-build-52.zip` should be `f1e1b69fdccadbe79f0cec105787a430c477a48b48f4c295daa93b02429d03e8`. Launcher hashes are listed in `SHA256SUMS.txt`.
 
 ## Compatibility
 
@@ -148,12 +153,12 @@ Configuration and log:
 
 ### Option B: fresh install with the complete package
 
-1. Download `WacOS-build-52.zip` (actually build-63).
-2. Extract it anywhere, preferably outside the system drive; keep the `WacOS` folder structure.
-3. Enter `WacOS` and run `WacOSSetup.exe`; follow the installer to install, repair or update.
-4. When finished, run `WacOS启动器.exe`.
+1. Download `WacOS-build-63-v1.4.10-full.zip` (recommended; bundles the v1.4.10 launcher), or the upstream `WacOS-build-52.zip` (actually build-63).
+2. Extract it, keeping the `WacOS` folder structure; `D:\WacOS` is recommended.
+3. Open `WacOS` and run `WacOSLauncher.exe` or `Start-WacOS.cmd`; run `WacOSSetup.exe` only if you need install/repair.
+4. If SmartScreen appears, choose "More info → Run anyway".
 
-The complete package bundles the v1.4.9 launcher. To use the v1.4.10 install-path fixes, download the single-file launcher separately and replace it.
+The upstream archive still bundles the v1.4.9 launcher; the portable complete package already contains v1.4.10.
 
 ## CLI
 
