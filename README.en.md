@@ -24,6 +24,8 @@
 
 > [!IMPORTANT]
 > This is an **unofficial WacOS derivative / fan project**, not an Apple or WacOS official product. It uses renzyxx's WacOS and Apple kernel/components, then adds a visual graphical interface — a **GUI shell**. The launcher is MIT-licensed; WacOS itself, Apple components and third-party assets remain under their own terms. The source repository contains only the launcher; the complete package is published separately and is **not** covered by this repository's MIT license.
+>
+> Upstream baseline: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52; the current complete package has been updated to build-63.
 
 <p align="center">
   <img src="docs/screenshots/public-en.png" width="760" alt="WacOS Launcher dark English UI">
@@ -56,6 +58,7 @@ For users who already have WacOS and only want to update the GUI shell.
 | Portable EXE | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 88 KB | Single file, run directly |
 | Portable ZIP | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + Chinese guide + LICENSE |
 | Source ZIP | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 168 KB | Full source, build script, icon, docs and screenshots |
+| Patch | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 25 KB | Complete patch against v1.4.9 |
 | Checksums | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | SHA-256 for all release assets |
 
 > The v1.4.10 launcher does not need to live in the WacOS root. It checks `WACOS_HOME`, the uninstall registry `InstallLocation`, the launcher's own/parent folders, and `%LOCALAPPDATA%\Programs\WacOS`.

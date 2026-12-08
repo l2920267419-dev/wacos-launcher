@@ -24,6 +24,8 @@
 
 > [!IMPORTANT]
 > 这是**非官方二创 / 衍生项目**，不是 Apple 或 WacOS 官方产品。项目使用 renzyxx 的 WacOS 及 Apple 内核/组件，在此之上新增可视化图形界面，属于 **GUI 套壳**。启动器代码采用 MIT；WacOS 本体、Apple 组件及第三方素材遵循各自许可。仓库源码只包含启动器；完整包按上游许可单独发布，**不适用本仓库的 MIT License**。
+>
+> 上游基线为 [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52；当前完整包已更新到 build-63。
 
 <p align="center">
   <img src="docs/screenshots/public-dark.png" width="760" alt="WacOS Launcher 深色中文界面">
@@ -56,6 +58,7 @@
 | 单文件 | [`WacOSLauncher-v1.4.10.exe`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10.exe) | 88 KB | 绿色版，下载后直接运行 |
 | 便携包 | [`WacOSLauncher-v1.4.10-portable.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-portable.zip) | 50 KB | EXE + 中文说明 + LICENSE |
 | 源码包 | [`WacOSLauncher-v1.4.10-source.zip`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-source.zip) | 168 KB | 完整源码、构建脚本、图标、文档与截图 |
+| 补丁 | [`WacOSLauncher-v1.4.10-GitHub.patch`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/WacOSLauncher-v1.4.10-GitHub.patch) | 25 KB | 相对 v1.4.9 的完整补丁 |
 | 校验 | [`SHA256SUMS.txt`](https://github.com/l2920267419-dev/wacos-launcher/releases/download/v1.4.10/SHA256SUMS.txt) | 1 KB | 全部发布资产的 SHA-256 |
 
 > v1.4.10 的启动器不要求放在 WacOS 根目录。它会依次查找 `WACOS_HOME`、卸载注册表 `InstallLocation`、启动器所在目录及上级目录、`%LOCALAPPDATA%\Programs\WacOS`。
@@ -198,7 +201,7 @@ src/
    ├─ LogText.cs         日志正文双语回放
    ├─ Theme.cs           黑白配色
    └─ Controls/          自绘按钮、品牌块、状态卡、开关、日志区
-assets/                  图标与展示图
+assets/                  图标与素材
 docs/                    验证记录与截图
 app.manifest
 build.ps1
