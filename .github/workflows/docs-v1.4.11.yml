@@ -1,0 +1,67 @@
+name: Update docs to v1.4.11
+
+on:
+  push:
+    paths:
+      - .github/workflows/docs-v1.4.11.yml
+
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update README version references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("README.md")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace("v1.4.10 / 1.4.10.0", "v1.4.11 / 1.4.11.0")
+          s = s.replace("build-63 + v1.4.10 启动器", "build-63 + v1.4.11 启动器")
+          s = s.replace("Launcher v1.4.10", "Launcher v1.4.11")
+          s = s.replace("WacOS-build-63-v1.4.10-full", "WacOS-build-63-v1.4.11-full")
+          s = s.replace("releases/download/v1.4.10/", "releases/download/v1.4.11/")
+          s = s.replace(
+              "0ccf40a33b22ece1dc2a9b29c05a3fc14feb04cbe6c82db7d15129accb0d9de4",
+              "d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0",
+          )
+          s = s.replace(
+              "0609b12a288cbf5b3d5c9ca22b72c97d50e392b3f0ada29168dcf837e82142af",
+              "3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1",
+          )
+          s = s.replace("83.28 MiB", "83.52 MiB").replace("83.27 MiB", "83.50 MiB")
+          s = s.replace("v1.4.10 已在 Windows 11", "v1.4.11 已在 Windows 11")
+
+          new_section = """## v1.4.11 更新
+
+- **灵动岛点击修复**：`ShellIlhaFundo` 的透明玻璃窗口原先保留 969×642 的整块窗口区域，导致顶部大片桌面点不动；`WacOSGuard` 现在把灵动岛本体的窗口区域同步到玻璃背景，并随展开/收起更新。空白区域恢复点击穿透，灵动岛本身仍可正常打开。
+- **默认简体中文**：启动器、安装器和 `Start-WacOS.cmd` 在新建配置时写入 `idioma=zh`；已有配置缺少语言键时只追加默认值，不覆盖用户已选语言。
+- **守护自动启动**：启动器启动/重启 WacOS 时会自动拉起 `WacOSGuard`；安装器同时创建登录启动快捷方式，便携包和安装模式都不再依赖手动运行。
+- **多安装状态修复**：启动器按当前 WacOS 路径过滤进程，机器上同时存在安装版和便携版时，不会把另一个实例误报为当前实例正在运行。
+- **发布整理**：只发布 `v1.4.11` 的两个完整包（EXE + ZIP），不再拆分发单文件启动器、源码包或补丁包。
+
+"""
+          if "## v1.4.11 更新" not in s:
+              s = s.replace("## v1.4.10 更新", new_section + "## v1.4.10 更新", 1)
+
+          p.write_text(s, encoding="utf-8")
+
+      - name: Commit README updates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No README changes"
+          else
+            git commit -m "docs: update README download links and v1.4.11 notes"
+            git push
+          fi
