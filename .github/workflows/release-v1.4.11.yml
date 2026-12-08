@@ -1,0 +1,53 @@
+name: Publish v1.4.11 Release
+
+on:
+  push:
+    paths:
+      - .github/workflows/release-v1.4.11.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check whether release already exists
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.4.11 >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download and verify full packages
+        if: steps.check.outputs.exists != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 4 --retry-delay 5 -o WacOS-build-63-v1.4.11-full.exe "https://aka.doubaocdn.com/s/BHptihMxbf"
+          curl -L --fail --retry 4 --retry-delay 5 -o WacOS-build-63-v1.4.11-full.zip "https://aka.doubaocdn.com/s/Wfe0B5MQh2"
+          echo "d3091b7062c439e9553b66cabad9f43d09d9f4fcb9dc934e4cac472a58df54e0  WacOS-build-63-v1.4.11-full.exe" | sha256sum -c -
+          echo "3b3740a1d522776ab469c68756cd585622a00e5ca83258d0f6add27e4f27e8e1  WacOS-build-63-v1.4.11-full.zip" | sha256sum -c -
+
+      - name: Create GitHub Release
+        if: steps.check.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v1.4.11 \
+            --title "WacOS build-63 + Launcher v1.4.11 完整包" \
+            --notes-file RELEASE_NOTES-v1.4.11.md \
+            --target "$GITHUB_SHA" \
+            --latest \
+            WacOS-build-63-v1.4.11-full.exe \
+            WacOS-build-63-v1.4.11-full.zip
