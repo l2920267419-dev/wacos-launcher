@@ -44,7 +44,7 @@ namespace WacOSLauncher
         private static ShellInfo ScanLocked()
         {
             string path = Env.ResolveShell();
-            bool installed = File.Exists(Env.InstalledShell) || Env.TestTarget != null;
+            bool installed = Env.IsInstalled || Env.TestTarget != null;
             string proc = ProcName;
             Process[] list = null;
             try { list = Process.GetProcessesByName(proc); } catch { }

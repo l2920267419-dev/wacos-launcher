@@ -34,7 +34,14 @@
 - **Upstream core**: [renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52, `WacOSShell` and Apple kernel/components.
 - **Added here**: graphical interface, launcher, process status, bilingual logs, light/dark themes, single-instance behavior and a CLI.
 - **No kernel replacement**: the project does not rewrite the WacOS core or modify `WacOSShell`; it only provides a GUI and orchestration layer.
-- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.9` single-file launcher is for machines that already have WacOS.
+- **Two release forms**: `WacOS-build-52.zip` bundles WacOS plus the launcher with the official logo; the `v1.4.9` single-file launcher is for machines that already have WacOS. The current source is the `v1.4.10` portability update; release assets remain at `v1.4.9`.
+
+## Compatibility
+
+- **Launcher**: Windows 10/11 x64; uses the built-in .NET Framework 4.x, no extra runtime and no administrator rights. Windows 7/8.1 is untested.
+- **WacOS core**: limited upstream, requires Windows 11 22H2 (build 22621) or newer on x64.
+- **Not supported / not verified**: 32-bit Windows, Windows on ARM, Windows Server, macOS and Linux. WacOS is a Windows shell project and cannot run natively on macOS/Linux; those platforms would need a separate port.
+- **Install discovery**: the launcher checks `WACOS_HOME`, the uninstall registry `InstallLocation`, `%LOCALAPPDATA%\Programs\WacOS`, and the launcher's own/parent folders. No hard-coded drive letter; the launcher can be placed in the WacOS root or elsewhere.
 
 ## Download
 
@@ -61,7 +68,7 @@ The launcher itself is a single-file GUI shell. If WacOS is already installed, d
 
 See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) for launcher assets.
 
-> Requirements: Windows 11 (required by WacOS itself). The launcher uses the built-in .NET Framework 4.x and needs no extra runtime. It is unsigned; SmartScreen may appear on first run.
+> Requirements: **Launcher** supports Windows 10/11 x64 with the built-in .NET Framework 4.x and needs no extra runtime; **WacOS core** requires Windows 11 22H2 (build 22621) or newer on x64. The launcher is unsigned; SmartScreen may appear on first run.
 
 ## Interface
 
@@ -93,8 +100,8 @@ See the [latest launcher release](https://github.com/l2920267419-dev/wacos-launc
 
 ### Option B: WacOS already installed, launcher only
 
-1. Download `WacOSLauncher-v1.4.9.exe`, or extract `WacOSLauncher-v1.4.9-portable.zip`.
-2. Place `WacOSLauncher.exe` next to the WacOS folder, or in `%LOCALAPPDATA%\Programs\WacOS`.
+1. Download `WacOSLauncher-v1.4.9.exe`, or extract `WacOSLauncher-v1.4.9-portable.zip`; you can also build `v1.4.10` from source.
+2. Place `WacOSLauncher.exe` in the WacOS root, in `%LOCALAPPDATA%\Programs\WacOS`, or anywhere else; it locates `WacOSShell` through the registry, `WACOS_HOME` or relative folders.
 3. Double-click it. Closing the launcher does not close WacOS.
 
 Configuration and log:
@@ -118,13 +125,13 @@ Exit codes: `0` success/running, `2` WacOS not installed, `3` not running/stop f
 
 ## Build from source
 
-Requires Windows 11, PowerShell 7 and the built-in .NET Framework 4.x `csc.exe`. No NuGet packages or Visual Studio required.
+Requires Windows 10/11 x64, PowerShell 5.1+ or PowerShell 7, and the built-in .NET Framework 4.x `csc.exe`. No NuGet packages or Visual Studio required.
 
 ```powershell
 pwsh -NoProfile -File .\build.ps1
 ```
 
-Output: `bin\WacOSLauncher.exe`. `build.ps1` is UTF-8; Windows PowerShell 5.1 may fail on its BOM-less UTF-8, so use `pwsh`.
+Output: `bin\WacOSLauncher.exe`. `build.ps1` prefers `Framework64` and falls back to `Framework`, so a 32-bit build host also works. The script is UTF-8 with BOM and parses in both Windows PowerShell 5.1 and pwsh 7.
 
 ## Project structure
 
@@ -160,7 +167,7 @@ build.ps1
 
 ## Verification
 
-v1.4.9 has been checked with a clean-directory build, single-instance launch, `--status`, theme switching, language switching, historical log replay, graceful stop and stuck-process force-stop; the complete package was verified at archive, file and embedded-launcher-hash level. See [docs/verification.md](docs/verification.md).
+v1.4.9 has been checked with a clean-directory build, single-instance launch, `--status`, theme switching, language switching, historical log replay, graceful stop and stuck-process force-stop; the complete package was verified at archive, file and embedded-launcher-hash level. v1.4.10 adds install-path discovery and 32/64-bit build-host compatibility, and has been built and checked with `--status` on Windows 11 x64. See [docs/verification.md](docs/verification.md).
 
 ## Contributing
 

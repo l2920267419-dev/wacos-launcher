@@ -1,7 +1,15 @@
 # 验证记录
 
-版本：**v1.4.9**
-平台：Windows 11，.NET Framework 4.x，PowerShell 7
+版本：**v1.4.10**
+平台：Windows 11 x64，.NET Framework 4.x，PowerShell 7
+
+## v1.4.10 兼容性
+
+- `build.ps1` 在 `Framework64` 存在时使用 64 位 csc；删除/缺失 `Framework64` 时回退 `Framework` 的 4.x csc，编译输出仍为 AnyCPU。
+- 从临时目录运行 `bin\WacOSLauncher.exe --status`：`state=running`、`installed=1`、`shell=D:\WacOS\bin\WacOSShell.exe`，证明不依赖启动器放在 WacOS 根目录。
+- `WACOS_HOME` 可覆盖安装目录；未设置时通过 `HKCU\...\Uninstall\WacOS\InstallLocation` 找到 `D:\WacOS`。
+- 无效的 `WACOS_HOME` 不会覆盖有效注册表路径；仍能回退到默认目录或相对目录。
+- 启动器仍为单文件、免管理员、无额外 DLL；WacOS 本体仍要求 Windows 11 22H2 x64。
 
 ## v1.4.9 停止兜底
 

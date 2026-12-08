@@ -35,7 +35,14 @@
 - **上游内核**：[renzyxx/WacOS](https://github.com/renzyxx/WacOS) build-52、`WacOSShell` 及 Apple 内核/组件。
 - **本项目新增**：可视化界面、启动器、进程状态、双语日志、深浅主题、单实例和命令行。
 - **不替代内核**：项目不重写 WacOS 内核，也不修改 `WacOSShell`；只在外层提供图形化操作与调度。
-- **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.9` 单文件启动器供已经安装 WacOS 的环境单独使用。
+- **发布形态**：完整包 `WacOS-build-52.zip` 内含 WacOS 与含官方 logo 的启动器；`v1.4.9` 单文件启动器供已经安装 WacOS 的环境单独使用。当前源码为 `v1.4.10` 兼容性更新，Release 资产仍以 `v1.4.9` 为准。
+
+## 兼容范围
+
+- **启动器**：Windows 10/11 x64；使用系统自带的 .NET Framework 4.x，不需要额外运行时，不需要管理员权限。Windows 7/8.1 未验证。
+- **WacOS 本体**：受上游限制，需要 Windows 11 22H2（build 22621）或更高版本的 x64 系统。
+- **不支持 / 未验证**：32 位 Windows、Windows on ARM、Windows Server、macOS、Linux。WacOS 是 Windows Shell 项目，不能直接在 macOS/Linux 上运行；这些平台需要单独移植，不能靠启动器解决。
+- **安装路径**：启动器会依次查找 `WACOS_HOME`、卸载注册表 `InstallLocation`、`%LOCALAPPDATA%\Programs\WacOS` 和启动器所在目录/上级目录，不再写死某台电脑的盘符。把启动器放在 WacOS 根目录或任意位置均可识别。
 
 ## 下载
 
@@ -62,7 +69,7 @@
 
 前往 [启动器最新 Release](https://github.com/l2920267419-dev/wacos-launcher/releases/latest) 获取启动器资产。
 
-> 系统要求：Windows 11（WacOS 本体要求）；启动器基于系统自带的 .NET Framework 4.x，不需要额外运行时。程序未签名，首次运行可能触发 SmartScreen，可选择“更多信息 → 仍要运行”。
+> 系统要求：**启动器**支持 Windows 10/11 x64，基于系统自带的 .NET Framework 4.x，不需要额外运行时；**WacOS 本体**需要 Windows 11 22H2（build 22621）及以上 x64。程序未签名，首次运行可能触发 SmartScreen，可选择“更多信息 → 仍要运行”。
 
 ## 界面
 
@@ -94,8 +101,8 @@
 
 ### 方式 B：已有 WacOS，仅安装启动器
 
-1. 下载 `WacOSLauncher-v1.4.9.exe`，或解压 `WacOSLauncher-v1.4.9-portable.zip`。
-2. 把 `WacOSLauncher.exe` 放到 WacOS 解压目录根部，或安装后的 `%LOCALAPPDATA%\Programs\WacOS` 目录。
+1. 下载 `WacOSLauncher-v1.4.9.exe`，或解压 `WacOSLauncher-v1.4.9-portable.zip`；也可以从源码构建 `v1.4.10`。
+2. 把 `WacOSLauncher.exe` 放到 WacOS 解压目录根部、安装后的 `%LOCALAPPDATA%\Programs\WacOS`，或任意位置；启动器会通过注册表 / `WACOS_HOME` / 相对目录定位 WacOSShell。
 3. 双击运行。关闭窗口只关闭启动器，WacOS 继续运行。
 
 配置与日志：
@@ -119,13 +126,13 @@ WacOSLauncher.exe --status --out result.txt
 
 ## 从源码编译
 
-要求 Windows 11、PowerShell 7 与系统自带的 .NET Framework 4.x `csc.exe`。不下载 NuGet 包，不依赖 Visual Studio。
+要求 Windows 10/11 x64、PowerShell 5.1+ 或 PowerShell 7，以及系统自带的 .NET Framework 4.x `csc.exe`。不下载 NuGet 包，不依赖 Visual Studio。
 
 ```powershell
 pwsh -NoProfile -File .\build.ps1
 ```
 
-输出：`bin\WacOSLauncher.exe`。`build.ps1` 为 UTF-8；Windows PowerShell 5.1 可能因无 BOM 的 UTF-8 解析失败，建议使用 `pwsh`。
+输出：`bin\WacOSLauncher.exe`。`build.ps1` 会优先使用 `Framework64`，没有时回退到 `Framework`，因此不要求构建机一定是 64 位；源码为 UTF-8，已带 BOM，Windows PowerShell 5.1 与 pwsh 7 均可解析。
 
 ## 项目结构
 
@@ -161,7 +168,7 @@ build.ps1
 
 ## 验证
 
-v1.4.9 已完成干净目录构建、单实例、`--status`、主题切换、中英文切换、历史日志双语回放、正常退出与卡死强制结束回归；完整包已完成打包与归档内容校验，内嵌启动器 SHA-256 与发布资产一致。详见 [docs/verification.md](docs/verification.md)。
+v1.4.9 已完成干净目录构建、单实例、`--status`、主题切换、中英文切换、历史日志双语回放、正常退出与卡死强制结束回归；完整包已完成打包与归档内容校验，内嵌启动器 SHA-256 与发布资产一致。v1.4.10 增加安装路径自动发现和 32/64 位构建兼容，已在 Windows 11 x64 上完成构建与 `--status` 定位测试。详见 [docs/verification.md](docs/verification.md)。
 
 ## 参与
 

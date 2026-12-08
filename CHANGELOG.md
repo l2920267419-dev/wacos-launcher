@@ -1,5 +1,12 @@
 # 更新记录
 
+## v1.4.10
+
+- 启动器不再只认 `%LOCALAPPDATA%\Programs\WacOS`：依次通过 `WACOS_HOME`、卸载注册表 `InstallLocation`、默认目录和启动器相对目录查找 WacOS，搬到 `D:\WacOS` 或任意目录后也能正确显示 `installed=1` 与 Shell 路径。
+- `build.ps1` 不再写死 `C:\Windows\Microsoft.NET\Framework64`：优先 `Framework64`，缺少时回退 `Framework`，支持 32 位/64 位构建机；源码改为 UTF-8 BOM，Windows PowerShell 5.1 也能解析。
+- 明确兼容范围：启动器 Windows 10/11 x64；WacOS 本体仍要求 Windows 11 22H2 x64；不支持 32 位 Windows、macOS、Linux。
+- 版本更新为 1.4.10.0，重新构建并验证 `--status` 能从启动器所在目录之外定位 WacOS。
+
 ## v1.4.9
 
 - 修复“退出 WacOS 没有按时退出”：正常退出等待从 25 秒缩短为 15 秒，超时且进程表中仍有 `WacOSShell` 时自动强制结束，不再只弹提示框。
